@@ -2,7 +2,7 @@
  {
   "hip": 14328,
   "designation": "γ Per",
-  "proper": null,
+  "proper": "Shugi",
   "identity_check": "Gamma Persei = HD 18925 = HIP 14328 = HR 915; SIMBAD * gam Per, Gaia DR3 447071293401293056 (cross-ids checked in SIMBAD)",
   "spectral_type": "G8 III + A2 V",
   "v_mag": 2.91,
@@ -24,7 +24,7 @@
   "multiplicity": "Eclipsing binary: G8 giant + A-type dwarf, orbital period about 5,330 days (14.6 years); eclipses observed in 1990 and 2019",
   "variability": "Eclipsing; eclipses last about two weeks and recur every 14.6 years",
   "planets": null,
-  "fun_fact": "Gamma Persei is a giant star with a hotter companion that passes behind it only once every 14.6 years; the first such eclipse ever seen was in 1990.",
+  "fun_fact": "Gamma Persei is a giant star with a hotter companion that passes behind it only once every 14.6 years; the first such eclipse ever seen was in 1990. Since November 2026 the pair has the IAU names Shugi and Enmesharra.",
   "light_left_year": 1806,
   "earth_event": "Admiral Nelson’s fleet defeated the French and Spanish navies at the Battle of Trafalgar (October 1805)",
   "earth_event_source": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar",
@@ -39,12 +39,15 @@
    "orbit": [
     "https://en.wikipedia.org/wiki/Gamma_Persei",
     "https://arxiv.org/abs/2503.00573"
+   ],
+   "name": [
+    "https://en.wikipedia.org/wiki/Gamma_Persei"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Distance basis changed from Hipparcos 2007 (13.41±0.51 mas, 243 ly) to the orbital parallax 14.735±0.188 mas (Groenewegen 2023), because the Gaia DR3 solution has RUWE 10.8. v sin i 1.61 km/s is for the G giant (2024A&A...692A.189R, spectral fit); the old 50 km/s value is not used. Component masses are disputed (estimates range from 2.7+1.65 to 4.7+2.75 Msun; Diamant et al. 2023 give 3.6 + 2.4 Msun), so mass is left null. A 2026 preprint (arXiv:2602.00896) proposes the giant is a merger product (blue straggler). The WGSN list on exopla.net gives the names Shugi (Aa) and Enmesharra (Ab), adopted 2026-11-19; not yet on the IAU web page, so not used here."
+  "caveats": "Distance basis changed from Hipparcos 2007 (13.41±0.51 mas, 243 ly) to the orbital parallax 14.735±0.188 mas (Groenewegen 2023), because the Gaia DR3 solution has RUWE 10.8. v sin i 1.61 km/s is for the G giant (2024A&A...692A.189R, spectral fit); the old 50 km/s value is not used. Component masses are disputed (estimates range from 2.7+1.65 to 4.7+2.75 Msun; Diamant et al. 2023 give 3.6 + 2.4 Msun), so mass is left null. A 2026 preprint (arXiv:2602.00896) proposes the giant is a merger product (blue straggler). The WGSN list on exopla.net gives the names Shugi (Aa) and Enmesharra (Ab), adopted 2026-11-19; not yet on the IAU web page, so not used here. Name: the IAU Working Group on Star Names adopted Shugi (primary) and Enmesharra (secondary) on 19 November 2026; SIMBAD does not list them yet."
  },
  {
   "hip": 13531,
