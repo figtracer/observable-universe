@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb for this repository: the test runner and picture tools, the plate solver, and its star index.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() { local start=$SECONDS; echo "==> $*"; "$@"; echo "    done in $((SECONDS - start))s"; }
+
+step npm ci --no-audit --no-fund
+
+# astrometry.net: `npm run solve` needs it, and `npm run label` uses its lists of named objects.
+if ! command -v solve-field >/dev/null; then
+  step sudo -n apt-get update -qq
+  step sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends astrometry.net
+fi
+
+# The star index (11 MB). Files already downloaded are kept.
+step node tools/solve.js --prepare
