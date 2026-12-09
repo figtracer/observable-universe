@@ -64,8 +64,14 @@ button { font: inherit; color: inherit; }
 /* ---------- explorer ---------- */
 .explorer { position: relative; }
 .stage-wrap { position: relative; }
-.stage { position: relative; height: clamp(440px, 78vh, 900px); overflow: hidden; background: #03040a; border-block: 1px solid var(--line); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; height: clamp(420px, 78vh, 900px); height: clamp(420px, 72svh, 900px); overflow: hidden; background: #03040a; border-block: 1px solid var(--line); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .stage.dragging { cursor: grabbing; }
+@media (pointer: coarse) { .stage { touch-action: pan-y; } }
+.stage-wrap.full { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: #03040a; padding-top: env(safe-area-inset-top, 0px); }
+.stage-wrap.full .stage { flex: 1 1 auto; height: auto; min-height: 0; touch-action: none; border-block: 0; }
+.stage-wrap.full .card { flex: none; max-height: 42%; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.zoom .full-btn { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+.zoom .full-btn svg { width: 16px; height: 16px; }
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .world img { display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; -webkit-user-drag: none; }
 .world svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; transition: opacity .4s; }
@@ -141,14 +147,15 @@ button { font: inherit; color: inherit; }
 .compare-sec { padding-block: 0 clamp(56px, 9vw, 110px); display: grid; gap: 22px; }
 .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; align-items: end; }
 .sec-head > div { display: grid; gap: 12px; min-width: 0; }
-.compare { position: relative; aspect-ratio: 3 / 2; max-width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #03040a; touch-action: pan-y; cursor: ew-resize; }
+.compare { position: relative; aspect-ratio: 3 / 2; max-width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #03040a; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; pointer-events: none; }
 .compare .before { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
 .compare .divider { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: var(--star); box-shadow: 0 0 18px rgba(238, 241, 250, 0.5); pointer-events: none; }
 .compare .knob { position: absolute; top: 50%; left: var(--pos, 50%); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--star); color: var(--ink); display: grid; place-items: center; font: 600 14px/1 var(--body); pointer-events: none; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5); }
 .compare .lab { position: absolute; top: 12px; font: 500 0.75rem/1.3 var(--mono); color: var(--star); background: rgba(6, 8, 18, 0.7); padding: 6px 9px; border-radius: 6px; pointer-events: none; max-width: 44%; }
 .compare .lab.l { left: 12px; } .compare .lab.r { right: 12px; text-align: right; }
-.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.compare input { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; opacity: 0; margin: 0; pointer-events: none; }
+.compare:focus-within .knob { outline: 2px solid var(--halpha); outline-offset: 3px; }
 .compare-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 
 /* ---------- lookback ---------- */
@@ -242,9 +249,10 @@ button { font: inherit; color: inherit; }
             <span class="coord">RA <b id="ra">—</b><br>Dec <b id="dec">—</b></span>
           </div>
           <div class="zoom">
+            <button id="z-full" class="full-btn" aria-label="Explore full screen" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
             <button id="z-in" aria-label="Zoom in">+</button>
             <button id="z-out" aria-label="Zoom out">−</button>
-            <button id="z-reset" aria-label="Reset view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button id="z-reset" aria-label="Reset view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M12 1.8v2.6H9.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
           </div>
         </div>
       </div>
@@ -635,6 +643,16 @@ const zc = f => { const r = stage.getBoundingClientRect(); const ns = Math.min(m
 document.getElementById('z-in').onclick = () => { stopTour(); zc(1.8); };
 document.getElementById('z-out').onclick = () => { stopTour(); zc(1 / 1.8); };
 document.getElementById('z-reset').onclick = () => { stopTour(); const r = stage.getBoundingClientRect(); flyTo({ s: coverS, tx: (r.width - Wb * coverS) / 2, ty: (r.height - Hb * coverS) / 2 }, 900); };
+const wrap = document.querySelector('.stage-wrap'), fullBtn = document.getElementById('z-full');
+const fullIcon = fullBtn.innerHTML, doneIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function setFull(on) {
+  wrap.classList.toggle('full', on); fullBtn.setAttribute('aria-pressed', String(on));
+  fullBtn.setAttribute('aria-label', on ? 'Close full screen' : 'Explore full screen'); fullBtn.innerHTML = on ? doneIcon : fullIcon;
+  document.documentElement.style.overflow = on ? 'hidden' : ''; document.body.style.overflow = on ? 'hidden' : '';
+  if (!on) document.getElementById('explore').scrollIntoView({ block: 'start' });
+}
+fullBtn.onclick = () => setFull(!wrap.classList.contains('full'));
+addEventListener('keydown', e => { if (e.key === 'Escape' && wrap.classList.contains('full')) setFull(false); });
 document.getElementById('card-close').onclick = () => { stopTour(); select(null); };
 document.querySelectorAll('[data-img]').forEach(b => b.addEventListener('click', () => setImage(b.dataset.img)));
 const tl = document.getElementById('t-labels'), tli = document.getElementById('t-lines');
@@ -679,6 +697,13 @@ setImage('wide');
 /* ---------- compare ---------- */
 const cmp = document.getElementById('compare'), range = document.getElementById('cmp-range');
 range.addEventListener('input', () => cmp.style.setProperty('--pos', range.value + '%'));
+const setPos = x => { const r = cmp.getBoundingClientRect(); const v = Math.max(0, Math.min(100, (x - r.left) / r.width * 100)); range.value = v; cmp.style.setProperty('--pos', v + '%'); };
+let cmpDown = false;
+cmp.addEventListener('pointerdown', e => { cmpDown = true; if (e.pointerType === 'mouse') setPos(e.clientX); });
+cmp.addEventListener('pointermove', e => { if (cmpDown || e.pointerType === 'mouse' && e.buttons) setPos(e.clientX); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cmp.addEventListener(t, () => { cmpDown = false; }));
+cmp.addEventListener('click', e => setPos(e.clientX));
+cmp.tabIndex = -1;
 document.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => {
   const n = b.dataset.cmp;
   document.querySelectorAll('[data-cmp]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
