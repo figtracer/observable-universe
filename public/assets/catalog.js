@@ -104,9 +104,13 @@ const LINES = [['caph', 'schedar'], ['schedar', 'tiansi'], ['tiansi', 'ruchbah']
 // where gives the sky position a label points at, for an object too large to have one position of its own.
 // sides puts a label somewhere other than to the right of its marker: 'left', 'upper-left', 'above' or 'below'.
 // minz hides a label until the view is zoomed in that far.
+// distortion is the order of the polynomial `npm run solve` fits to the lens's distortion, 3 unless given.
 const IMAGES = {
   wide: {
     src: '/img/wide.jpg?v=3', sm: '/img/wide-sm.jpg?v=3',
+    // The 17 mm lens bends the corners more than a third-order polynomial follows. At 5, the solution puts the 6,091 stars
+    // analysis/ checked a median 0.8 pixels from their light, against 1.7 at 3, and none more than 6.
+    distortion: 5,
     spots: {
       milkyway: 2, caph: 4, schedar: 4, achird: 5, tiansi: 4, ruchbah: 4, segin: 4, polaris: 4, double: 6,
       m31: 6, m33: 6, almach: 5, mirach: 5, ngc7789: 6, m52: 6, ngc281: 6, m103: 6, ngc457: 6, ngc663: 6, ngc752: 6,

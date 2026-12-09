@@ -4,6 +4,7 @@
 #   ./run.sh check   measure both photos against the committed plate solutions (solution/), write out/
 #   ./run.sh solve   re-derive the plate solutions from scratch (out/, and solution/ for committing)
 #   ./run.sh jpl     ask NASA/JPL which asteroids and comets are in the frames (network; writes research/)
+#   ./run.sh gaia    check leftover sources, researched temperatures and spins against Gaia DR3 and TESS (network, lsdb; writes research/)
 #   ./run.sh site    write the site's star files (../public/assets/stars/) and results.json from out/
 #   ./run.sh         fetch + check + site
 set -euo pipefail
@@ -19,6 +20,7 @@ fetch() {
   get NGC.csv          https://raw.githubusercontent.com/mattiaverga/OpenNGC/master/database_files/NGC.csv
   get addendum.csv     https://raw.githubusercontent.com/mattiaverga/OpenNGC/master/database_files/addendum.csv
   get ssystem_minor.ini https://raw.githubusercontent.com/Stellarium/stellarium/master/data/ssystem_minor.ini
+  get gcvs.cat         https://raw.githubusercontent.com/Stellarium/stellarium/master/stars/hip_gaia3/gcvs.cat
   [ -s cat/athyg_field.pkl ] || python3 extract_athyg.py
 }
 
@@ -58,7 +60,7 @@ site() {
 
 for step in "${@:-all}"; do       # several steps run in the order given: ./run.sh solve check site
   case "$step" in
-    fetch) fetch ;; detect) detect ;; solve) solve ;; check) check ;; jpl) py jpl_sweep.py ;; site) site ;;
+    fetch) fetch ;; detect) detect ;; solve) solve ;; check) check ;; jpl) py jpl_sweep.py ;; gaia) py transients.py; py gaia_facts.py; py tess_rotation.py ;; site) site ;;
     all) fetch; check; site ;;
     *) echo "usage: $0 [fetch|solve|check|jpl|site]..."; exit 1 ;;
   esac

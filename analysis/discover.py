@@ -53,7 +53,7 @@ NGC = ngc_objects()
 nra = np.array([o['ra'] for o in NGC]); nde = np.array([o['dec'] for o in NGC])
 
 
-def run(name, other):
+def run(name, other, vmax=10.0, snr_min=15):
     sol = json.load(open(f'{name}_final.json')); so = json.load(open(f'{other}_final.json'))
     rgb, L = lum(name); H, W = L.shape
     S = bgsub(L, H, W); Rc, Bc = bgsub(rgb[..., 0], H, W), bgsub(rgb[..., 2], H, W)
@@ -96,14 +96,14 @@ def run(name, other):
         if any(vin[j] < 7 and np.hypot(*(T.data[j] - [x, y])) < 12 + 25 * (7 - vin[j]) for j in near):
             continue
         m = measure(S, Rc, Bc, noise, x, y, 4)
-        if not m or m['snr'] < 15:
+        if not m or m['snr'] < snr_min:
             continue
         # a side peak in a star's halo re-centres onto that star: test the re-centred position too
         if np.hypot(m['cx'] - x, m['cy'] - y) > 2 or T.query([m['cx'], m['cy']])[0] <= 4:
             continue
         d, k = T.query([m['cx'], m['cy']])
         vest = float(np.polyval(pm, -2.5 * np.log10(m['flux'])))
-        if vest > 10.0:              # Tycho-2 is ~99% complete to V~11; fainter "unmatched" sources are expected
+        if vest > vmax:              # Tycho-2 is ~99% complete to V~11; fainter "unmatched" sources are expected (transients.py goes deeper, against Gaia)
             continue
         # compactness: fraction of r4 flux inside r2
         cut = S[int(round(m['cy'])) - 2:int(round(m['cy'])) + 3, int(round(m['cx'])) - 2:int(round(m['cx'])) + 3]
@@ -133,7 +133,7 @@ if __name__ == '__main__':
     for name, other in [('tele', 'wide'), ('wide', 'tele')]:
         c = run(name, other); res[name] = c
         both = [q for q in c if q['other'] and q['other']['offset'] <= 2.5 and q['other']['snr'] >= 8]
-        print(f'{name}: {len(c)} unmatched compact sources with V_est<11 outside bright-star halos; {sum(1 for q in c if q["ngc"])} inside OpenNGC objects; '
+        print(f'{name}: {len(c)} unmatched compact sources with V_est<10 outside bright-star halos; {sum(1 for q in c if q["ngc"])} inside OpenNGC objects; '
               f'{len(both)} also detected in the {other} photo')
         for q in sorted(c, key=lambda q: q['v_est'])[:25]:
             print('   ', q)

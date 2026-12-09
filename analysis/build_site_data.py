@@ -94,6 +94,9 @@ by_hip = {r[9]: r for r in rows if r[9]}
 # ---------- featured (researched) cards ----------
 COL = [('O', 'Blue'), ('B', 'Blue-white'), ('A', 'White'), ('F', 'Yellow-white'), ('G', 'Yellow'), ('K', 'Orange'), ('M', 'Red')]
 merged = json.load(open(f'{W}/merged.json'))
+# rotation periods NASA's TESS light curves confirm: the claimed period is the strongest signal there (tess_rotation.py)
+tess = {str(t['hip']): t for t in json.load(open(f'{RESEARCH}/tess_rotation.json'))['stars'] if t.get('strongest_periods')}
+tess_ok = {h: t['strongest_periods'][0] for h, t in tess.items() if abs(t['strongest_periods'][0] - t['claimed_days']) / t['claimed_days'] < 0.01}
 # AT-HYG distances known to be wrong for these stars (bright, binary or supergiant Gaia solutions; see research caveats)
 IGNORE_ATHYG = {'7918', '3504', '113726', '117863', '6242'}
 # Gaia corrupted by binarity: Hipparcos only, error unknown
@@ -182,7 +185,9 @@ for s in merged:
     if P and vs and Rr and P > 1.15 * 50.6 * Rr / vs:   # equator would have to move slower than v sin i allows
         P = None
     if P:
-        facts.append(['Spin', f'once every {P * 24:.0f} hours' if P < 2 else f'once every {fmt(P, 2 if P < 10 else 0)} days'])
+        seen = tess_ok.get(str(hip)) if P == s.get('rotation_period_days') else None
+        facts.append(['Spin', (f'once every {P * 24:.0f} hours' if P < 2 else f'once every {fmt(P, 2 if P < 10 else 0)} days')
+                      + ((f' (TESS: {seen * 24:.1f} hours)' if P < 2 else f' (TESS: {fmt(seen, 2)} days)') if seen else '')])
     elif vs:
         facts.append(['Spin', f'at least {fmt(vs)} km/s at the equator (Sun 2 km/s)'])
     if s.get('age_myr') and s['age_myr'] >= 1:
@@ -214,6 +219,9 @@ results = dict(verify={n: load(f'{n}_verify2.json')['summary'] for n in SLUG}, d
                variables=load('varstars.json'), blind_variables=load('blindvar.json'), minor_bodies=load('minorbodies.json'),
                galaxies=load('farthest.json'), galaxy_centring=load('galaxymap.json'), clusters_gaia=load('clusters.json'),
                unmatched_sources=load('discover.json'), small_bodies_jpl=json.load(open(os.path.join(RESEARCH, 'jpl_small_bodies.json'))),
+               transients_gaia=json.load(open(os.path.join(RESEARCH, 'transients.json'))),
+               facts_gaia=json.load(open(os.path.join(RESEARCH, 'gaia_facts.json')))['summary'],
+               rotation_tess=json.load(open(os.path.join(RESEARCH, 'tess_rotation.json')))['stars'],
                site_solution={})
 for n, slug in SLUG.items():
     sol = SITE_SOL[slug]; tol = TOLERANCE * sol['w']; col = 10 if n == 'wide' else 11
@@ -282,5 +290,3 @@ for n, slug in SLUG.items():
     new = re.sub(r'(<(?:b|span) data-summary="([^"]+)">)[^<]*(</(?:b|span)>)', fill, html)
     if new != html:
         open(page, 'w').write(new); print('updated the numbers in', os.path.relpath(page, REPO))
-
-

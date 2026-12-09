@@ -11,6 +11,7 @@ pip install -r requirements.txt   # tested with numpy 2.5, scipy 1.18, pillow 13
 ./run.sh fetch                    # the catalogues, about 330 MB, into cat/
 ./run.sh solve check site         # fit, check, and write the site's star files
 ./run.sh jpl                      # optional, needs the network: asteroids and comets from NASA/JPL, into research/
+./run.sh gaia                     # optional, needs the network and lsdb: Gaia DR3 and TESS checks, into research/
 ```
 
 Each step can also run alone:
@@ -28,6 +29,9 @@ Each step can also run alone:
 | OpenNGC | clusters, nebulae and galaxies |
 | Stellarium `ssystem_minor.ini` | orbits of asteroids and comets |
 | NASA/JPL Small-Body Identification | asteroids and comets in the frames on the night (`./run.sh jpl`) |
+| Gaia DR3, STScI's copy on Amazon S3 (`stpubdata`, HATS format) | sources Tycho-2 lacks; researched temperatures and rotation speeds (`./run.sh gaia`) |
+| TESS Input Catalog and 2-minute light curves, same bucket | researched rotation periods (`./run.sh gaia`) |
+| GCVS 5.1, Stellarium's `gcvs.cat` | names, types and ranges of variable stars |
 
 ## Pipeline
 
@@ -41,6 +45,7 @@ Each step can also run alone:
 | variable stars | `varstars.py`, `blindvar.py` | `varstars.json`, `blindvar.json` |
 | new objects | `discover.py`, `minorbodies.py`, `farthest.py`, `galaxymap.py`, `clusters.py` | one JSON each |
 | researched facts | `crosscheck.py` reads `research/out_*.json` | `merged.json` |
+| against Gaia DR3 and TESS | `transients.py`, `gaia_facts.py`, `tess_rotation.py` | `research/transients.json`, `gaia_facts.json`, `tess_rotation.json` |
 | site | `build_site_data.py` | `../public/assets/stars/*.json`, `results.json` |
 
 **Lens model.** A tangent-plane projection, radial distortion `1 + k1 r² + k2 r⁴ + k3 r⁶`, an affine map to pixels, and a smooth grid of residual corrections (48 × 32 cells). It is fitted to Tycho-2 stars at their positions on the night (epoch 2026.94). Star matching starts from the site's astrometry.net solution for the same picture. Everything after that is fitted here, and its accuracy is measured on stars left out of the fit.
@@ -62,11 +67,11 @@ Numbers from `results.json`. The two photographs are the wide one (`cassiopeia-t
 |---|---|---|
 | catalogued stars looked for | 10,289 (to V 9) | 4,012 (to V 10) |
 | passed every check | 6,092 | 3,193 |
-| shown on the site | 5,869 | 3,182 |
-| left out (site solution more than 6 px off) | 223 | 11 |
+| shown on the site | 6,092 | 3,182 |
+| left out (site solution more than 6 px off) | 0 | 11 |
 | stars the lens model is fitted to | 14,351 | 5,811 |
 | lens model on stars left out of the fit, median / 95% | 0.38 / 1.10 px (19″) | 0.30 / 0.93 px (4.9″) |
-| site solution against the measured star, median / 95% | 1.71 / 2.95 px | 1.96 / 3.96 px |
+| site solution against the measured star, median / 95% | 0.78 / 1.42 px | 1.96 / 3.96 px |
 | decoys that passed | 0.63% of 49,246 | 0.62% of 19,052 |
 | measured brightness against catalogue V (Spearman) | 0.92 | 0.89 |
 | measured colour against catalogue B−V (Spearman) | 0.92 | 0.93 |
@@ -75,19 +80,25 @@ Numbers from `results.json`. The two photographs are the wide one (`cassiopeia-t
 
 **Proper motion.** Stars that moved at least 1.2 px since the J2000 catalogue epoch sit where they are in 2026, not where they were in 2000. That is a check the plate solution cannot fake. In the close-up, all 8 such stars are closer to their 2026 positions (median 0.23 px) than to their 2000 positions (2.69 px). μ Cas moved 6.43 px, and is 0.52 px from its 2026 position and 6.84 px from its 2000 one. In the wide photograph, μ Cas is 0.18 px from its 2026 position against 1.88 px, and Groombridge 34 A is 0.26 against 1.65 (it moved 1.63 px).
 
-**Site solution.** The site's astrometry.net solution (SIP order 3) puts stars a median 1.7 px (wide) and 2.0 px (close-up) from where this pipeline measures them, rising towards the corners. That is within the 6 px label tolerance for all but 234 stars, which the site leaves out. A higher SIP order (`--tweak-order 4` or `5`) and less downsampling would probably close most of the gap. That is untested here: data.astrometry.net was not reachable from where this was run.
+**Site solution.** With a third-order distortion polynomial, `npm run solve` placed the wide photograph's stars a median 1.7 px from where this pipeline measures them, and 223 of them more than the 6 px label tolerance, mostly in the corners. The 17 mm lens bends the corners more than that. At order 5 (`distortion: 5` in `catalog.js`) the same solver places them a median 0.78 px away, 95% within 1.42 px and none beyond 6 px, so all 6,092 are shown. Orders 4, 6 and 7 do worse: 1.61, 0.99 and 1.08 px. The marked stars agree: `npm run label` finds them a median 0.7 px from their markers, against 1.4 px before, and at most 2.6 px, against 4.0. The new solution comes from astrometry.net 0.97 (conda-forge) with Debian's copy of the same Tycho-2 index, index-4112 to 4119. The close-up keeps its order-3 solution, a median 2.0 px off with 11 stars left out. It solves from only about 23 matched stars, and every setting tried here gave a worse fit in its corners: orders 2 to 5, downsampling by 1, 2 or 4, astrometry.net 0.93 and 0.97.
 
 **Variable stars.** `blindvar.py` compares the brightness of 552 stars measured in both photographs. No star changed between the two. Among stars only in the wide photograph, two are more than 0.8 mag fainter than the catalogue in every aperture and comparison set: S Cep and V Cas, both known long-period variables. R Cas, another long-period variable, measures about V 8.2. A star that seemed brighter than the catalogue (HIP 115542) is inside the cluster M52, where neighbouring stars add light. No unknown variable was found.
 
 **Asteroids and comets.** The NASA/JPL Small-Body Identification service lists one body brighter than V 13 in either frame on the night: (96) Aegle, at V 12.7, too faint to see here. Stellarium's orbits agree.
 
-**Unlisted sources.** `discover.py` looks for compact sources brighter than about V 11 with no catalogued star at their position. The close-up has none. The wide photograph has six. Four are the cores of M31, M32, M110 and M33. The other two (V ≈ 9.7, 17 to 18 times the noise) are at the right edge of the frame, each about 10 px from a catalogued V 12 star, and outside the close-up. They are most likely those stars. They could not be checked against SIMBAD or Gaia, which were not reachable.
+**Unlisted sources.** `discover.py` looks for compact sources brighter than about V 10 with no Tycho-2 star within 4 px. The close-up has none. The wide photograph has six. Four are the nuclei of M31, M32, M110 and M33. Gaia DR3 identifies the other two, at the right edge of the frame. One is a close pair of stars, Gaia DR3 296107758490073216 and a companion 13″ away (G 10.3 and 11.1). The other is V And, a Mira variable: Gaia DR3 363994423887868672, G 10.3, flagged as variable by Gaia, with a GCVS range of V 9.0 to 15.2. V And is so red that Tycho-2, which measured blue and visual light, does not list it.
 
-**The farthest light.** `farthest.py` measures the light at every catalogued galaxy in the wide photograph, with the stars masked. `galaxymap.py` then checks that the light peaks at the galaxy's catalogued position and not somewhere nearby. IC 342, 11 million light-years away, passes. Its light stands 7.6 times the scatter of the same measurement in the surroundings, and peaks within 5 px of its catalogued centre in both processings of the frames. It is the farthest object shown. NGC 2300 and NGC 2336, about 100 million light-years away, are flagged at the left edge of the wide frame but fail: each has a spot at least as bright within 90 px, and in the first processing of the same frames both are weak (1.9 and 2.9 times the scatter). No supernova or other new diffuse object was searched for.
+**Supernovae, novae and other new objects.** `transients.py` goes deeper. It takes every compact source with no Tycho-2 star within 4 px, to V 12 in the close-up and V 11 in the wide photograph, and checks it against Gaia DR3, which lists stars far fainter than these photographs show. Gaia explains 2,380 of the close-up's 2,383. Among them are 22 variable stars named in the GCVS, such as the Miras AD Cas and HI Cas. The other three are at the limit, V 11.3 to 11.7. Two are pairs of faint knots, like the image's noise grain, and one is a ring with a dark centre, which is no star's image. Gaia's stars within 2 px of them add up to only G 14.8 to 15.4. That they are also in the first processing proves nothing, because both processings come from the same frames. In the wide photograph, the four sources Gaia does not explain are the nuclei above and a bright patch in M31's disk. So nothing new is in the close-up brighter than about V 12, or in the wide photograph brighter than about V 10: no nova, and no supernova in M31 or M33.
+
+**Researched facts against Gaia and TESS.** `gaia_facts.py` finds 85 of the 92 researched stars in Gaia DR3 by their source_id. Where both give a value, the researched temperature agrees with Gaia's `teff_gspphot` within 10% for 9 of 9 stars (median ratio 0.996). The researched v sin i agrees with Gaia's line broadening, `vbroad`, for 8 of 8 (rank correlation 1.0). Gaia gives no temperature for most of the rest, which are too bright for it. `tess_rotation.py` looks for the researched rotation periods in NASA TESS light curves. For α Lac (0.7085 days) and ι Cas (1.74 days), the claimed period is the strongest signal across 8 and 10 sectors (0.7078 and 1.7403 days), and their cards say so. ζ Cas's 5.37 days is the second-strongest signal. υ And's strongest signal, 3.58 days, is half of 7.17 days, close to its disputed 7.3. TESS cannot test the others. β Cas's light is dominated by its 2.4-hour pulsation, λ And's and HR 8832's periods are longer than a TESS sector, and γ Cas has no 2-minute light curve.
+
+**The farthest light.** `farthest.py` measures the light at every catalogued galaxy in the wide photograph, with the stars masked. `galaxymap.py` then checks that the light peaks at the galaxy's catalogued position and not somewhere nearby. IC 342, 11 million light-years away, passes. Its light stands 7.6 times the scatter of the same measurement in the surroundings, and peaks within 5 px of its catalogued centre in both processings of the frames. It is the farthest object shown. NGC 2300 and NGC 2336, about 100 million light-years away, are flagged at the left edge of the wide frame but fail: each has a spot at least as bright within 90 px, and in the first processing of the same frames both are weak (1.9 and 2.9 times the scatter).
 
 ## Limitations
 
 - **Saturated stars:** the brightest stars in the close-up are saturated, so their centres can be a pixel or two out, and the brightness and colour checks skip them.
 - **Faint stars:** below about V 8.5 (wide) and V 10 (close-up), most stars are too faint to pass the signal check. A star that is not shown can still be in the picture.
-- **Researched facts:** sizes, temperatures and rotation periods in `research/out_*.json` were gathered from the literature by research agents, which could not reach SIMBAD or VizieR. `crosscheck.py` tests them against AT-HYG distances, the Stefan–Boltzmann law and v sin i. Facts that fail are not shown, and each card lists its sources.
+- **Researched facts:** sizes, temperatures and rotation periods in `research/out_*.json` were gathered from the literature by research agents. Neither they nor this pipeline could reach SIMBAD or VizieR, which refuse this network. `crosscheck.py` tests every fact against AT-HYG distances, the Stefan–Boltzmann law and v sin i, and facts that fail are not shown. Gaia and TESS test only the minority of facts they also measured. Each card lists its sources.
+- **The close-up's plate solution:** it is still third order and a median 2 px off, and 11 of its stars are left out. See Site solution above.
+- **Variable-star phases:** the GCVS ephemerides are years old. Extrapolated to the night, they put V Cas and R Cas near maximum, which the photograph does not show. Mira cycles drift too much over 10 to 17 cycles for that to test anything, and AAVSO's recent observations were not reachable.
 - **Independence:** the two processings of each photograph come from the same frames, so they are not independent data. The two photographs were taken minutes apart with different focal lengths, and are.
