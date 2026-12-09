@@ -16,7 +16,6 @@ fetch() {
   get hyg.csv          https://raw.githubusercontent.com/astronexus/HYG-Database/main/hyg/CURRENT/hygdata_v41.csv
   get athyg_v32-1.csv.gz https://raw.githubusercontent.com/astronexus/ATHYG-Database/main/data/athyg_v32-1.csv.gz
   get athyg_v32-2.csv.gz https://raw.githubusercontent.com/astronexus/ATHYG-Database/main/data/athyg_v32-2.csv.gz
-  get bsc5.json        https://raw.githubusercontent.com/brettonw/YaleBrightStarCatalog/master/bsc5.json
   get NGC.csv          https://raw.githubusercontent.com/mattiaverga/OpenNGC/master/database_files/NGC.csv
   get addendum.csv     https://raw.githubusercontent.com/mattiaverga/OpenNGC/master/database_files/addendum.csv
   get ssystem_minor.ini https://raw.githubusercontent.com/Stellarium/stellarium/master/data/ssystem_minor.ini

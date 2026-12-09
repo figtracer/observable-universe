@@ -1115,7 +1115,7 @@
   "radius_err": null,
   "mass_msun": 1.44,
   "luminosity_lsun": 40,
-  "vsini_kms": 1.1,
+  "vsini_kms": null,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": 3900,
@@ -1123,7 +1123,7 @@
   "variability": "suspected variable of unknown type",
   "planets": null,
   "fun_fact": "It is an orange giant star about ten times the Sun's width and roughly 40 times as luminous.",
-  "caveats": "Gaia DR3 and Hipparcos (18.75 ± 0.20 mas) agree. Physical values from Wikipedia, primary papers not checked. v sin i 1.1 ± 1.0 km/s (De Medeiros & Mayor 1999) is the lower of two modern values (5.9 km/s, Massarotti et al. 2008), so it is the safe lower limit.",
+  "caveats": "Gaia DR3 and Hipparcos (18.75 ± 0.20 mas) agree. Physical values from Wikipedia, primary papers not checked. v sin i 1.1 ± 1.0 km/s (De Medeiros & Mayor 1999) is the lower of two modern values (5.9 km/s, Massarotti et al. 2008), so it is the safe lower limit. v sin i omitted: 1.1 ± 1.0 km/s (De Medeiros & Mayor 1999) is consistent with zero.",
   "parallax_mas": 18.7789,
   "parallax_err_mas": 0.0802,
   "parallax_source": "Gaia DR3 (source 1999333119114597632, RUWE 0.81; checked in the Gaia archive)",
@@ -1154,9 +1154,6 @@
    ],
    "variability": [
     "https://en.wikipedia.org/wiki/Tau_Cassiopeiae"
-   ],
-   "vsini": [
-    "https://ui.adsabs.harvard.edu/abs/1999A%26AS..139..433D"
    ]
   },
   "confirmed_by": {
@@ -1335,7 +1332,7 @@
   "variability": null,
   "planets": null,
   "fun_fact": "It spins at least 133 km/s at its equator, more than 60 times as fast as the Sun.",
-  "caveats": "DISTANCE: Gaia DR3 (17.25 ± 0.19 mas, RUWE 1.66) agrees with Hipparcos 2007 (17.04 ± 0.27 mas); the previous 17.53 mas (186 ly) was Gaia DR2. Teff 8875 ± 302 K, mass 2.00 M☉ and age 425 Myr (mean; 68% range 402–700 Myr) from David & Hillenbrand (2015), checked in their VizieR table J/ApJ/804/146. Luminosity 36 L☉ from XHIP via Wikipedia. Wikipedia radius 1.9 R☉ is inconsistent with L = 36 L☉ at 8875 K and is omitted. v sin i 133 km/s from Royer et al. (2002, 2007).",
+  "caveats": "DISTANCE: Gaia DR3 (17.25 ± 0.19 mas, RUWE 1.66) agrees with Hipparcos 2007 (17.04 ± 0.27 mas); the previous 17.53 mas (186 ly) was Gaia DR2. Teff 8875 ± 302 K, mass 2.00 M☉ and age 425 Myr (mean; 68% range 402–700 Myr) from David & Hillenbrand (2015), checked in their VizieR table J/ApJ/804/146 (row HIP 9977, HD 13041). Luminosity 36 L☉ from XHIP via Wikipedia. Wikipedia radius 1.9 R☉ is inconsistent with L = 36 L☉ at 8875 K and is omitted. v sin i 133 km/s from Royer et al. (2002, 2007).",
   "parallax_mas": 17.2479,
   "parallax_err_mas": 0.1932,
   "parallax_source": "Gaia DR3 (source 332221252264204544, RUWE 1.66; checked in the Gaia archive); agrees with Hipparcos 2007, 17.04 ± 0.27 mas",
@@ -1480,7 +1477,6 @@
     "https://en.wikipedia.org/wiki/Mirach"
    ],
    "multiplicity": [
-    "https://arxiv.org/abs/2307.15897",
     "https://en.wikipedia.org/wiki/Mirach"
    ]
   },
@@ -1500,7 +1496,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": 55.3,
-  "vsini_kms": 0.54,
+  "vsini_kms": null,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -1508,7 +1504,7 @@
   "variability": null,
   "planets": null,
   "fun_fact": "Its atmosphere is unusually rich in barium, which astronomers think may have been dumped there by a companion star that has not been seen.",
-  "caveats": "Radius +0.24/−0.50 R☉ (asymmetric). Gaia DR2 gave 17.29 mas (189 ly). [Fe/H] = −0.35. Name Castula approved by WGSN on 5 Sep 2017 (from Bayer's Uranometria). v sin i 0.54 ± 0.38 km/s (Jofré et al. 2015); other modern values are 0 (Massarotti et al. 2008) and 2.16 km/s (Hekker & Meléndez 2007).",
+  "caveats": "Radius +0.24/−0.50 R☉ (asymmetric). Gaia DR2 gave 17.29 mas (189 ly). [Fe/H] = −0.35. Name Castula approved by WGSN on 5 Sep 2017 (from Bayer's Uranometria). v sin i 0.54 ± 0.38 km/s (Jofré et al. 2015); other modern values are 0 (Massarotti et al. 2008) and 2.16 km/s (Hekker & Meléndez 2007). v sin i omitted: 0.54 ± 0.38 km/s (Jofré et al. 2015) is consistent with zero.",
   "parallax_mas": 16.6465,
   "parallax_err_mas": 0.0859,
   "parallax_source": "Gaia DR3 (source 425940947659705600, RUWE 0.85; checked in the Gaia archive)",
@@ -1530,9 +1526,6 @@
    ],
    "multiplicity": [
     "https://en.wikipedia.org/wiki/Upsilon2_Cassiopeiae"
-   ],
-   "vsini": [
-    "https://ui.adsabs.harvard.edu/abs/2015A%26A...574A..50J"
    ]
   },
   "confirmed_by": {
@@ -1603,7 +1596,7 @@
   "radius_err": 0.32,
   "mass_msun": 2.04,
   "luminosity_lsun": 67.6,
-  "vsini_kms": 0.44,
+  "vsini_kms": null,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": 1000,
@@ -1611,7 +1604,7 @@
   "variability": null,
   "planets": null,
   "fun_fact": "It is a giant star about ten times the Sun's width, in the 'red clump' stage where it fuses helium in its core.",
-  "caveats": "Hipparcos 15.67 ± 0.39 mas (208 ly) vs Gaia DR3 16.26 (201 ly), within 1.5σ. Earth event (1825) is within ±1 yr of light-left year 1826. [Fe/H] −0.34. v sin i 0.44 ± 0.45 km/s (Jofré et al. 2015), the lowest modern value; others are 1.1 ± 1.0 (De Medeiros & Mayor 1999) and 2.2 (Massarotti et al. 2008).",
+  "caveats": "Hipparcos 15.67 ± 0.39 mas (208 ly) vs Gaia DR3 16.26 (201 ly), within 1.5σ. Earth event (1825) is within ±1 yr of light-left year 1826. [Fe/H] −0.34. v sin i 0.44 ± 0.45 km/s (Jofré et al. 2015), the lowest modern value; others are 1.1 ± 1.0 (De Medeiros & Mayor 1999) and 2.2 (Massarotti et al. 2008). v sin i omitted: 0.44 ± 0.45 km/s (Jofré et al. 2015) is consistent with zero.",
   "parallax_mas": 16.2553,
   "parallax_err_mas": 0.095,
   "parallax_source": "Gaia DR3 (source 509342237530006016, RUWE 1.71; checked in the Gaia archive); Hipparcos 2007 (15.67 ± 0.39 mas) agrees within 1.5σ",
@@ -1639,9 +1632,6 @@
    ],
    "age": [
     "https://en.wikipedia.org/wiki/Chi_Cassiopeiae"
-   ],
-   "vsini": [
-    "https://ui.adsabs.harvard.edu/abs/2015A%26A...574A..50J"
    ]
   },
   "confirmed_by": {

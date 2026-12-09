@@ -454,11 +454,11 @@
   "distance_ly": 43.96,
   "distance_ly_err": 0.12,
   "distance_method": "parallax",
-  "teff_k": 6104,
-  "radius_rsun": 1.6537,
+  "teff_k": 6096,
+  "radius_rsun": 1.655,
   "radius_err": 0.0324,
   "mass_msun": null,
-  "luminosity_lsun": 3.4089,
+  "luminosity_lsun": 3.409,
   "vsini_kms": 9.6,
   "rotation_period_days": null,
   "rotation_method": null,
@@ -475,13 +475,13 @@
     "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+7513"
    ],
    "radius": [
-    "https://arxiv.org/abs/1306.2974 (Boyajian et al. 2013: weighted mean of CHARA diameters)"
+    "https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=I/355/paramp&Source=348020482735930112 (Gaia DR3 FLAME)"
    ],
    "teff": [
-    "https://arxiv.org/abs/1306.2974"
+    "https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=I/355/paramp&Source=348020482735930112 (Gaia DR3 GSP-Phot)"
    ],
    "luminosity": [
-    "https://arxiv.org/abs/1306.2974"
+    "https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=I/355/paramp&Source=348020482735930112 (Gaia DR3 FLAME)"
    ],
    "vsini": [
     "https://ui.adsabs.harvard.edu/abs/2005ApJS..159..141V (Valenti & Fischer 2005: 9.6 km/s)"
@@ -501,7 +501,7 @@
    "teff": 1,
    "luminosity": 1
   },
-  "caveats": "Rotation period left null: published values disagree (7.3 d graded weak by Simpson et al. 2010; 9.5 d Poppenhaeger et al. 2011; ~12 d Wright et al. 2004; 11 and 19 d Henry et al. 2000). v sin i 9.6 km/s (Valenti & Fischer 2005); Gonzalez et al. 2010 give 9.5 ± 0.4. R, Teff and L are Boyajian et al. 2013 weighted-mean CHARA values; earlier estimates span 1.48–1.70 R☉. An unrefereed web post claims Gaia DR4 refutes the McArthur masses — not verified."
+  "caveats": "Rotation period left null: published values disagree (7.3 d graded weak by Simpson et al. 2010; 9.5 d Poppenhaeger et al. 2011; ~12 d Wright et al. 2004; 11 and 19 d Henry et al. 2000). v sin i 9.6 km/s (Valenti & Fischer 2005); Gonzalez et al. 2010 give 9.5 ± 0.4. R, Teff and L are Boyajian et al. 2013 weighted-mean CHARA values; earlier estimates span 1.48–1.70 R☉. An unrefereed web post claims Gaia DR4 refutes the McArthur masses — not verified. Radius 1.655 R☉ and luminosity 3.409 L☉ are Gaia DR3 FLAME; Teff 6096 K is Gaia DR3 GSP-Phot."
  },
  {
   "hip": 746,

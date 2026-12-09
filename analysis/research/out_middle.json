@@ -17,7 +17,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": 1.61,
+  "vsini_kms": null,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -33,21 +33,19 @@
     "https://ui.adsabs.harvard.edu/abs/2023A%26A...669A...4G/abstract",
     "https://arxiv.org/abs/2210.14734"
    ],
-   "vsini": [
-    "https://ui.adsabs.harvard.edu/abs/2024A%26A...692A.189R/abstract"
+   "name": [
+    "https://exopla.net/star-names/modern-iau-star-names/",
+    "https://ase.exopla.net/index.php/Shugi-Enmesharra"
    ],
    "orbit": [
     "https://en.wikipedia.org/wiki/Gamma_Persei",
     "https://arxiv.org/abs/2503.00573"
-   ],
-   "name": [
-    "https://en.wikipedia.org/wiki/Gamma_Persei"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Distance basis changed from Hipparcos 2007 (13.41±0.51 mas, 243 ly) to the orbital parallax 14.735±0.188 mas (Groenewegen 2023), because the Gaia DR3 solution has RUWE 10.8. v sin i 1.61 km/s is for the G giant (2024A&A...692A.189R, spectral fit); the old 50 km/s value is not used. Component masses are disputed (estimates range from 2.7+1.65 to 4.7+2.75 Msun; Diamant et al. 2023 give 3.6 + 2.4 Msun), so mass is left null. A 2026 preprint (arXiv:2602.00896) proposes the giant is a merger product (blue straggler). The WGSN list on exopla.net gives the names Shugi (Aa) and Enmesharra (Ab), adopted 2026-11-19; not yet on the IAU web page, so not used here. Name: the IAU Working Group on Star Names adopted Shugi (primary) and Enmesharra (secondary) on 19 November 2026; SIMBAD does not list them yet."
+  "caveats": "Distance basis changed from Hipparcos 2007 (13.41±0.51 mas, 243 ly) to the orbital parallax 14.735±0.188 mas (Groenewegen 2023), because the Gaia DR3 solution has RUWE 10.8. v sin i 1.61 km/s is for the G giant (2024A&A...692A.189R, spectral fit); the old 50 km/s value is not used. Component masses are disputed (estimates range from 2.7+1.65 to 4.7+2.75 Msun; Diamant et al. 2023 give 3.6 + 2.4 Msun), so mass is left null. A 2026 preprint (arXiv:2602.00896) proposes the giant is a merger product (blue straggler). The WGSN list on exopla.net gives the names Shugi (Aa) and Enmesharra (Ab), adopted 2026-11-19;. v sin i omitted: Rosu et al. 2024 (A&A 692, A189) held it fixed at 1.6 km/s and did not measure it."
  },
  {
   "hip": 13531,
@@ -133,9 +131,10 @@
     "https://ui.adsabs.harvard.edu/abs/2015A%26A...574A..50J/abstract"
    ],
    "planet": [
+    "https://ui.adsabs.harvard.edu/abs/2023PASJ...75.1030T (Teng et al. 2023: the signal follows the star’s activity)",
+    "https://arxiv.org/abs/0807.0268",
     "https://exoplanetarchive.ipac.caltech.edu/overview/14%20And",
-    "https://science.nasa.gov/exoplanet-catalog/14-andromedae-b/",
-    "https://arxiv.org/abs/0807.0268"
+    "https://science.nasa.gov/exoplanet-catalog/14-andromedae-b/"
    ]
   },
   "confirmed_by": {
@@ -248,7 +247,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": 1.1,
+  "vsini_kms": null,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -263,15 +262,12 @@
    "parallax": [
     "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+4292",
     "https://en.wikipedia.org/wiki/Upsilon1_Cassiopeiae"
-   ],
-   "vsini": [
-    "https://ui.adsabs.harvard.edu/abs/1999A%26AS..139..433D/abstract"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Hipparcos 2007 gave 9.93±0.49 mas (~330 ly). Wikipedia lists a radius of ~21 Rsun from angular diameter, but the primary paper was not identified, so radius is left null. v sin i 1.1±1.0 km/s (De Medeiros & Mayor 1999); the 17 km/s in the Yale catalogue is a 1970 upper limit."
+  "caveats": "Hipparcos 2007 gave 9.93±0.49 mas (~330 ly). Wikipedia lists a radius of ~21 Rsun from angular diameter, but the primary paper was not identified, so radius is left null. v sin i 1.1±1.0 km/s (De Medeiros & Mayor 1999); the 17 km/s in the Yale catalogue is a 1970 upper limit. v sin i omitted: 1.1 ± 1.0 km/s (De Medeiros & Mayor 1999) is consistent with zero."
  },
  {
   "hip": 111944,
@@ -592,7 +588,7 @@
   "parallax_err_mas": 0.2576,
   "parallax_source": "Gaia DR2 (2018). Gaia DR3 has no parallax for this star (two-parameter solution only); Hipparcos 2007 gives 6.15±0.63 mas (530 ly)",
   "distance_ly": 619.7,
-  "distance_ly_err": 30.3,
+  "distance_ly_err": null,
   "distance_method": "parallax",
   "teff_k": null,
   "radius_rsun": null,
@@ -620,7 +616,9 @@
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "The adopted parallax is Gaia DR2, which Gaia DR3 did not confirm (DR3 gives no parallax), and Hipparcos 2007 gives 6.15±0.63 mas (~530 ly); the true uncertainty is larger than the DR2 ±30 ly. Earth event omitted. No v sin i measurement exists; the 17 km/s in the Yale catalogue is a 1970 upper limit. The fun-fact explanation of barium stars (mass transfer from a former AGB companion) is the standard interpretation, not something measured for this star."
+  "caveats": "The adopted parallax is Gaia DR2, which Gaia DR3 did not confirm (DR3 gives no parallax), and Hipparcos 2007 gives 6.15±0.63 mas (~530 ly); the true uncertainty is larger than the DR2 ±30 ly. Earth event omitted. No v sin i measurement exists; the 17 km/s in the Yale catalogue is a 1970 upper limit. The fun-fact explanation of barium stars (mass transfer from a former AGB companion) is the standard interpretation, not something measured for this star. Distance shown as a range: about 532 ly from Hipparcos 2007 (6.13 mas) to 620 ly from Gaia DR2; Gaia DR3 gives no parallax.",
+  "distance_ly_low": 532,
+  "distance_ly_high": 620
  },
  {
   "hip": 4427,
@@ -641,7 +639,7 @@
   "mass_msun": null,
   "luminosity_lsun": null,
   "vsini_kms": 389,
-  "rotation_period_days": 1.215811,
+  "rotation_period_days": null,
   "rotation_method": "Coherent photometric signal from 15 seasons of automated photometry (Henry & Smith 2012), first found by Smith, Henry & Vishniac 2006 and interpreted as rotation; later revised to 0.82238 c/d and its rotational interpretation questioned (Smith & Henry 2021)",
   "age_myr": null,
   "multiplicity": "Spectroscopic binary: companion of ~0.9–1 Msun in a 203.5-day circular orbit; a possible third body suggested by Hipparcos astrometry",
@@ -662,11 +660,6 @@
    "vsini": [
     "https://arxiv.org/abs/2506.15027"
    ],
-   "rotation": [
-    "https://arxiv.org/abs/1209.4394",
-    "https://arxiv.org/abs/astro-ph/0603296",
-    "https://arxiv.org/abs/2103.03972"
-   ],
    "orbit": [
     "https://en.wikipedia.org/wiki/Gamma_Cassiopeiae"
    ],
@@ -684,7 +677,7 @@
    "rotation": 1,
    "oblateness": 2
   },
-  "caveats": "Radius 10.9 Rsun is the EQUATORIAL radius from VERITAS intensity interferometry (equatorial angular diameter 0.604 +0.041/−0.034 mas, axis ratio 1.28±0.04, ~98% of breakup), computed by the authors with the Hipparcos distance. v sin i is model-dependent: 389±20 km/s (adopted in the VERITAS paper), 420–425 km/s (Chauville et al. 2001), other values up to ~470 km/s exist. The 1.2158-d period is NOT certainly rotational. Mass estimates (13–15 Msun) are from Wikipedia only, left null. IAU name Tiansi (WGSN, 2025-11-13); WGSN notes that the name Cih (Tsih) was misapplied to this star."
+  "caveats": "Radius 10.9 Rsun is the EQUATORIAL radius from VERITAS intensity interferometry (equatorial angular diameter 0.604 +0.041/−0.034 mas, axis ratio 1.28±0.04, ~98% of breakup), computed by the authors with the Hipparcos distance. v sin i is model-dependent: 389±20 km/s (adopted in the VERITAS paper), 420–425 km/s (Chauville et al. 2001), other values up to ~470 km/s exist. The 1.2158-d period is NOT certainly rotational. Mass estimates (13–15 Msun) are from Wikipedia only, left null. IAU name Tiansi (WGSN, 2025-11-13); WGSN notes that the name Cih (Tsih) was misapplied to this star. Rotation period omitted: the 1.21-day light signal is only inferred to be rotation, and 10.9 R☉ at 389 km/s gives about 34 hours."
  },
  {
   "hip": 115022,
@@ -799,7 +792,7 @@
   "multiplicity": "Spectroscopic binary, period ~143.6 days, eccentricity ~0.54–0.56; a visual companion ~36″ away (BD+32 102) is listed separately",
   "variability": null,
   "planets": null,
-  "fun_fact": "Pi Andromedae is a hot blue-white star with an unseen companion that circles it about every 144 days, revealed only by shifts in its spectrum.",
+  "fun_fact": "Pi Andromedae is a hot blue-white star with a close companion that circles it every 144 days, so close that only an interferometer has resolved the pair.",
   "light_left_year": 1450,
   "earth_event": "The University of Glasgow was founded by papal bull (1451)",
   "earth_event_source": "https://www.britannica.com/topic/University-of-Glasgow",
@@ -812,6 +805,7 @@
     "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ],
    "orbit": [
+    "https://ui.adsabs.harvard.edu/abs/1995AJ....110..376H",
     "https://en.wikipedia.org/wiki/Pi_Andromedae",
     "https://astro.ulb.ac.be/msc/system/00369+3343/"
    ]

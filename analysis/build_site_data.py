@@ -90,6 +90,8 @@ def kind_of(sp):
     lc = m.group(1) if m else None
     word = {'Ia0': 'hypergiant', 'Ia': 'supergiant', 'Iab': 'supergiant', 'Ib': 'supergiant', 'I': 'supergiant', 'II': 'bright giant',
             'III': 'giant', 'IV': 'subgiant', 'V': 'dwarf star' if c in ('Yellow', 'Orange', 'Red') else 'main-sequence star'}.get(lc, 'star')
+    if word == 'hypergiant' and c in ('White', 'Yellow-white', 'Yellow'):
+        c = 'Yellow'                               # yellow hypergiants are a class: late A to early K
     return f'{c} {word}'
 
 
@@ -114,6 +116,7 @@ for s in merged:
         continue                                   # only stars measured in a photo
     d, derr = s.get('distance_ly'), s.get('distance_ly_err')
     lo, hi = s.get('distance_ly_low'), s.get('distance_ly_high')
+    source_range = lo is not None and not derr     # the sources give a range, not an error: show it as one
     ad = None if hip in IGNORE_ATHYG else s.get('athyg_dist_ly')
     if d is None and cat[4]:
         d, derr, ad = cat[4], None, None
@@ -133,7 +136,7 @@ for s in merged:
             r = -2 if d > 2000 else (-1 if d > 200 else 0)
             dist_label = f'~{fmt(round(d, r))} light-years'
             left = f'Its light left around {year_text(int(round(yr, r)))}.'
-        elif rel > 0.3:
+        elif rel > 0.3 or source_range:
             r = -2 if d > 2000 else -1
             dist_label = f'~{fmt(round(d, r))} light-years (estimates {fmt(round(lo, r))}–{fmt(round(hi, r))})'
             left = f'Its light left around {year_text(int(round(yr, -2 if d > 2000 else -1)))}; the distance is uncertain.'
@@ -141,7 +144,10 @@ for s in merged:
             half = spread / 2 if spread is not None else 0
             dd, yy = d, yr
             if half >= 100:                        # keep only meaningful digits
-                q = 10 ** int(np.floor(np.log10(half))); half = round(half / q) * q; dd = round(d / q) * q; yy = int(round(yr / q) * q)
+                q = 10 ** int(np.floor(np.log10(half)))
+                if half / q < 2:                   # two figures when the error starts with 1
+                    q //= 10
+                half = round(half / q) * q; dd = round(d / q) * q; yy = int(round(yr / q) * q)
             dist_label = f'{fmt(dd, 0 if d >= 100 else 1)} light-years' + (f' (± {fmt(half, 0 if half >= 1 else 1)})' if half >= 0.95 else '')
             ev = s.get('earth_event'); m = re.search(r'\b(1[0-9]{3}|20[0-2][0-9])\b', ev or '')
             ev_ok = bool(ev) and half <= 10 and bool(m) and abs(int(m.group(1)) - yr) <= half + (0 if half < 1 else 0.5)
@@ -232,7 +238,7 @@ for n, slug in SLUG.items():
     pm_n, pm_closer = pmt[n]['summary']['n'], pmt[n]['summary']['closer_to_2026']
     for lab, meas in spot.items():
         for m in meas:
-            if m['image'] == n and lab in SPOT_HIP and m['offset_2026'] <= 2 and m['snr'] >= 8:
+            if m['image'] == n and lab in SPOT_HIP and lab.split(' (')[0] not in [p['name'] for p in pm] and m['offset_2026'] <= 2 and m['snr'] >= 8:
                 pm.append(dict(name=lab.split(' (')[0], shift=m.get('pm_shift_px'), d2026=m['offset_2026'], d2000=m.get('offset_2000')))
     deg_px = float(np.sqrt(abs(np.linalg.det(np.array(sol['cd'])))))
     summary = dict(measured=vs['n_measured'], passed=len(out_rows) + len(dropped), shown=len(out_rows), left_out=len(dropped), anchors=vs['anchors'],

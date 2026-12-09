@@ -53,7 +53,7 @@ const O = {
     fact: 'Through a small telescope it splits into a golden star and a blue one, one of the prettiest pairs in the sky.', ra: 30.9752, dec: 42.3294, star: true },
   polaris: { name: 'Polaris', kind: 'α Ursae Minoris · The North Star', dist: 433, distLabel: '433 light-years',
     fact: 'The whole sky turns around a point less than a degree from it. During each sequence the sky rotated about a degree around here, which is why the frames had to be rotated to line up.', ra: 37.9805, dec: 89.2640, star: true },
-  segin: { name: 'Segin', kind: 'ε Cassiopeiae · Blue-white main-sequence star', dist: 466, distLabel: '466 light-years',
+  segin: { name: 'Segin', kind: 'ε Cassiopeiae · Blue-white main-sequence star', dist: 460, distLabel: '~460 light-years',
     fact: 'The eastern tip of the W. A hot star, thousands of times more luminous than the Sun.', ra: 28.5994, dec: 63.6700, star: true },
   tiansi: { name: 'Tiansi', kind: 'γ Cassiopeiae · Shell star', dist: 550, distLabel: '~550 light-years',
     fact: 'The name is Chinese: 天駟, the Heavenly Quadriga, the team of four horses that drew the chariot of the charioteer Wangliang. Apollo crews knew it as Navi, a navigation star named for Gus Grissom: his middle name, Ivan, spelled backwards. It spins so fast it throws off a disc of gas, and its brightness changes without warning.', ra: 14.1776, dec: 60.7167, star: true },

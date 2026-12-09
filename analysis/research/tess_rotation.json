@@ -210,14 +210,6 @@
    "amplitude_ppm": 10519
   },
   {
-   "hip": 4427,
-   "name": "\u03b3 Cas",
-   "tic": 51962733,
-   "claimed_days": 1.215811,
-   "method": "Coherent photometric signal from 15 seasons of automated photometry (Henry & Smith 2012), first found by Smith, Henry & Vishniac 2006 and interpreted as rotation; later revised to 0.82238 c/d and its rotational interpretation questioned (Smith & Henry 2021)",
-   "sectors": []
-  },
-  {
    "hip": 2920,
    "name": "\u03b6 Cas",
    "tic": 240669906,

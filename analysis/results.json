@@ -6230,21 +6230,12 @@
   "with_gaia_id": 85,
   "found": 85,
   "teff_pairs": 13,
-  "teff_median_ratio": 0.999,
+  "teff_median_ratio": 1.0,
   "teff_within_10pct": 13,
   "teff_outliers": [],
-  "vsini_pairs": 23,
-  "vsini_spearman": 0.9,
+  "vsini_pairs": 19,
+  "vsini_spearman": 0.95,
   "vsini_outliers": [
-   {
-    "hip": "4422",
-    "name": "Ups-22 Cas",
-    "gaia": 425940947659705600,
-    "g": 4.35,
-    "vsini_researched": 0.54,
-    "vbroad_gaia": 10.6,
-    "vbroad_err": 0.5
-   },
    {
     "hip": "116631",
     "name": "ι And",
@@ -6464,14 +6455,6 @@
     "power_rank": 80
    },
    "amplitude_ppm": 10519
-  },
-  {
-   "hip": 4427,
-   "name": "γ Cas",
-   "tic": 51962733,
-   "claimed_days": 1.215811,
-   "method": "Coherent photometric signal from 15 seasons of automated photometry (Henry & Smith 2012), first found by Smith, Henry & Vishniac 2006 and interpreted as rotation; later revised to 0.82238 c/d and its rotational interpretation questioned (Smith & Henry 2021)",
-   "sectors": []
   },
   {
    "hip": 2920,
@@ -8184,12 +8167,6 @@
      "shift": 1.25,
      "d2026": 0.53,
      "d2000": 0.78
-    },
-    {
-     "name": "HIP 4856",
-     "shift": 3.11,
-     "d2026": 0.15,
-     "d2000": 2.98
     }
    ],
    "dropped": [
