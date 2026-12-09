@@ -10,13 +10,13 @@
 <meta property="og:url" content="https://stars.nunocgoncalves.com/">
 <meta property="og:title" content="Farthest Stars">
 <meta property="og:description" content="Two photographs of the northern sky, stacked from 53 exposures. Zoom into Andromeda, Cassiopeia and the Milky Way, and see when each point of light left home.">
-<meta property="og:image" content="https://stars.nunocgoncalves.com/img/og.jpg">
+<meta property="og:image" content="https://stars.nunocgoncalves.com/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Farthest Stars">
 <meta name="twitter:description" content="Two photographs of the northern sky, stacked from 53 exposures. Zoom into Andromeda, Cassiopeia and the Milky Way, and see when each point of light left home.">
-<meta name="twitter:image" content="https://stars.nunocgoncalves.com/img/og.jpg">
+<meta name="twitter:image" content="https://stars.nunocgoncalves.com/img/og.jpg?v=2">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style>
 <title>Farthest Stars</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -286,8 +286,8 @@ button { font: inherit; color: inherit; }
       </div>
     </div>
     <div class="compare" id="compare" style="--pos: 50%">
-      <img id="cmp-after" alt="Stacked and processed image" src="img/wide-cmp.jpg">
-      <img id="cmp-before" class="before" alt="Single unprocessed frame" src="img/wide-single.jpg">
+      <img id="cmp-after" alt="Stacked and processed image" src="img/wide-cmp.jpg?v=2">
+      <img id="cmp-before" class="before" alt="Single unprocessed frame" src="img/wide-single.jpg?v=2">
       <div class="divider"></div>
       <div class="knob" aria-hidden="true">⟷</div>
       <span class="lab l">1 frame · 10 s</span>
@@ -433,7 +433,7 @@ for (const k in O) O[k].id = k;
 /* positions as fractions of each photo; z = zoom for the tour */
 const IMAGES = {
   wide: {
-    src: 'img/wide.jpg', sm: 'img/wide-sm.jpg',
+    src: 'img/wide.jpg?v=2', sm: 'img/wide-sm.jpg?v=2',
     spots: {
       milkyway: [0.565, 0.10, 2.0], caph: [0.5644, 0.357, 4], schedar: [0.5906, 0.4609, 4], achird: [0.5687, 0.4745, 5],
       navi: [0.5238, 0.4806, 4], ruchbah: [0.5113, 0.5574, 4], segin: [0.4354, 0.5978, 4], polaris: [0.0969, 0.2952, 4],
@@ -449,7 +449,7 @@ const IMAGES = {
     minz: { caph: 1.7, navi: 1.7, ruchbah: 1.7, segin: 1.7, m52: 1.7, ngc7789: 1.7, achird: 2.6, ngc281: 2.6, m103: 2.6, ngc457: 2.6 },
   },
   tele: {
-    src: 'img/tele.jpg', sm: 'img/tele-sm.jpg',
+    src: 'img/tele.jpg?v=2', sm: 'img/tele-sm.jpg?v=2',
     spots: {
       schedar: [0.8094, 0.282, 4], achird: [0.7304, 0.3356, 4], navi: [0.5894, 0.3248, 3.5], ruchbah: [0.541, 0.5693, 3.5],
       segin: [0.3243, 0.6484, 3.5], ngc281: [0.7742, 0.3977, 6], m103: [0.5035, 0.6128, 5], ngc457: [0.6378, 0.5816, 5],
@@ -707,8 +707,8 @@ cmp.tabIndex = -1;
 document.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => {
   const n = b.dataset.cmp;
   document.querySelectorAll('[data-cmp]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-  document.getElementById('cmp-after').src = `img/${n}-cmp.jpg`;
-  document.getElementById('cmp-before').src = `img/${n}-single.jpg`;
+  document.getElementById('cmp-after').src = `img/${n}-cmp.jpg?v=2`;
+  document.getElementById('cmp-before').src = `img/${n}-single.jpg?v=2`;
   document.getElementById('cmp-r').textContent = n === 'wide' ? '23 frames · 3 min 50 s' : '30 frames · 5 min';
 }));
 if (!reduce) { // a short reveal sweep the first time it scrolls into view
