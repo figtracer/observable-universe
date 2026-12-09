@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173 --directory public",
-    "test": "playwright test"
+    "test": "playwright test",
+    "solve": "node tools/solve.js",
+    "label": "node tools/label.js",
+    "lookup": "node tools/lookup.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2"
+    "@playwright/test": "^1.65.2",
+    "sharp": "^0.35.6"
   }
 }

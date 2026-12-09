@@ -1,36 +1,19 @@
 // A photograph's page: the zoomable picture with its markers, the table of objects, and the single-frame comparison.
 // The page names its photograph with <body data-photo="…">; everything else comes from catalog.js.
-import { objects as O, photos } from './catalog.js';
+import { lines, locate, objects as O, photos } from './catalog.js';
+import { degPerPixel, inFrame, toSky } from './wcs.js';
 
-const slug = document.body.dataset.photo, im = photos[slug], model = im.model;
+const slug = document.body.dataset.photo, im = photos[slug], sol = im.solution, aspect = sol.w / sol.h;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (sel, el = document) => el.querySelector(sel);
 
-/* ---------- sky coordinates ---------- */
-const D2R = Math.PI / 180;
-function fwd(p, ra, dec) {
-  const a = ra * D2R, d = dec * D2R, a0 = p.ra0 * D2R, d0 = p.dec0 * D2R;
-  const c = Math.sin(d0) * Math.sin(d) + Math.cos(d0) * Math.cos(d) * Math.cos(a - a0);
-  const x = Math.cos(d) * Math.sin(a - a0) / c;
-  const y = (Math.cos(d0) * Math.sin(d) - Math.sin(d0) * Math.cos(d) * Math.cos(a - a0)) / c;
-  let X = -x * p.flip, Y = -y; const f = 1 + p.k * (X * X + Y * Y); X *= f; Y *= f;
-  return [p.M[0][0] * X + p.M[0][1] * Y + p.M[0][2], p.M[1][0] * X + p.M[1][1] * Y + p.M[1][2]];
-}
-function inv(p, fx, fy) {
-  const M = p.M, det = M[0][0] * M[1][1] - M[0][1] * M[1][0];
-  const u = fx - M[0][2], v = fy - M[1][2];
-  const Xd = (M[1][1] * u - M[0][1] * v) / det, Yd = (-M[1][0] * u + M[0][0] * v) / det;
-  let X = Xd, Y = Yd;
-  for (let i = 0; i < 6; i++) { const f = 1 + p.k * (X * X + Y * Y); X = Xd / f; Y = Yd / f; }
-  const x = -X / p.flip, y = -Y, rho = Math.hypot(x, y), d0 = p.dec0 * D2R, a0 = p.ra0 * D2R;
-  if (rho < 1e-12) return [p.ra0, p.dec0];
-  const c = Math.atan(rho);
-  const dec = Math.asin(Math.cos(c) * Math.sin(d0) + y * Math.sin(c) * Math.cos(d0) / rho);
-  const ra = a0 + Math.atan2(x * Math.sin(c), rho * Math.cos(d0) * Math.cos(c) - y * Math.sin(d0) * Math.sin(c));
-  return [((ra / D2R) % 360 + 360) % 360, dec / D2R];
-}
-const fmtRA = ra => { const h = ra / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return `${hh}h ${String(mm).padStart(2, '0')}m`; };
-const fmtDec = d => { const s = d < 0 ? '−' : '+', a = Math.abs(d), dd = Math.floor(a), mm = Math.floor((a - dd) * 60); return `${s}${dd}° ${String(mm).padStart(2, '0')}′`; };
+// Sky coordinates to the nearest minute.
+const sexagesimal = (minutes, unit, minute) => `${Math.floor(minutes / 60)}${unit} ${String(minutes % 60).padStart(2, '0')}${minute}`;
+const fmtRA = ra => sexagesimal(Math.round(ra * 4) % 1440, 'h', 'm'); // 4 minutes of time to a degree; 24h 00m is 0h 00m
+const fmtDec = d => (d < 0 ? '−' : '+') + sexagesimal(Math.round(Math.abs(d) * 60), '°', '′');
+
+// Where each marked object sits in the photograph, as fractions of its width and height.
+const at = Object.fromEntries(Object.keys(im.spots).map(id => [id, locate(im, id)]));
 
 // Objects nearest first; the Milky Way, which we are inside, leads. The table and Previous/Next share this order.
 const order = Object.keys(im.spots).sort((a, b) => (O[a].dist ?? 0) - (O[b].dist ?? 0));
@@ -79,11 +62,11 @@ const tbody = $('#objects tbody');
 let Wb = 0, Hb = 0, s = 1, tx = 0, ty = 0, minS = 1, coverS = 1, maxS = 8, selected = null, anim = null;
 
 function layout() {
-  const r = stage.getBoundingClientRect(), a = model.aspect;
-  if (r.width / r.height > a) { Hb = r.height; Wb = Hb * a; } else { Wb = r.width; Hb = Wb / a; }
+  const r = stage.getBoundingClientRect();
+  if (r.width / r.height > aspect) { Hb = r.height; Wb = Hb * aspect; } else { Wb = r.width; Hb = Wb / aspect; }
   world.style.width = Wb + 'px'; world.style.height = Hb + 'px';
   minS = 1; coverS = Math.max(r.width / Wb, r.height / Hb);
-  maxS = Math.max(6, (4800 / Wb) * 1.4);
+  maxS = Math.max(6, (sol.w / Wb) * 1.4);
 }
 function clamp() {
   const r = stage.getBoundingClientRect();
@@ -97,8 +80,7 @@ function apply() {
   world.style.setProperty('--inv', (1 / s).toFixed(4));
   const rel = s / coverS;
   spotsEl.querySelectorAll('.spot').forEach(d => d.classList.toggle('quiet', rel < (im.minz[d.dataset.id] || 0)));
-  const a = fwd(model, model.ra0, model.dec0), b = fwd(model, model.ra0, model.dec0 + 0.52); // the Moon is about 0.52° wide
-  const px = Math.hypot((b[0] - a[0]) * Wb, (b[1] - a[1]) * Hb) * s;
+  const px = 0.52 / degPerPixel(sol) * Wb / sol.w * s; // the Moon is about 0.52° wide
   moon.style.width = moon.style.height = Math.max(3, Math.min(60, px)) + 'px';
 }
 function zoomAt(f, cx, cy) {
@@ -146,7 +128,7 @@ function cancelAnim() { if (anim) cancelAnimationFrame(anim); anim = null; stage
 
 function buildSpots() {
   spotsEl.innerHTML = '';
-  for (const [id, [fx, fy]] of Object.entries(im.spots)) {
+  for (const [id, [fx, fy]] of Object.entries(at)) {
     const o = O[id], d = document.createElement('div');
     d.className = 'spot' + (im.leftLabels.includes(id) ? ' left' : '');
     d.style.left = fx * 100 + '%'; d.style.top = fy * 100 + '%'; d.dataset.id = id;
@@ -156,24 +138,26 @@ function buildSpots() {
   }
   // Constellation lines stop short of each star, as on an atlas, so they never cross a marker.
   // The line layer's units are percentages of each side, so the gap is measured in the photo's own proportions.
-  const P = id => im.spots[id] || im.extra[id], gap = 1.5;
-  linesEl.innerHTML = im.lines.map(([a, b]) => {
-    const p = P(a), q = P(b), dx = (q[0] - p[0]) * 100 * model.aspect, dy = (q[1] - p[1]) * 100, len = Math.hypot(dx, dy);
+  const gap = 1.5;
+  linesEl.innerHTML = lines.map(([a, b]) => {
+    const p = locate(im, a), q = locate(im, b);
+    if (!inFrame(p) || !inFrame(q)) return '';
+    const dx = (q[0] - p[0]) * 100 * aspect, dy = (q[1] - p[1]) * 100, len = Math.hypot(dx, dy);
     if (len <= gap * 2.5) return '';
-    const ux = dx / len * gap / model.aspect, uy = dy / len * gap;
+    const ux = dx / len * gap / aspect, uy = dy / len * gap;
     return `<line x1="${p[0] * 100 + ux}" y1="${p[1] * 100 + uy}" x2="${q[0] * 100 - ux}" y2="${q[1] * 100 - uy}"/>`;
   }).join('');
 }
 
 function renderCard(id) {
   const o = O[id], i = order.indexOf(id);
-  const elsewhere = Object.entries(photos).filter(([k, p]) => k !== slug && p.spots[id]);
+  const elsewhere = Object.entries(photos).filter(([k, p]) => k !== slug && id in p.spots);
   cardIn.innerHTML = `
     <p class="kind">${o.kind}</p>
     <h2>${o.name}</h2>
     <dl class="spec">
       <div><dt>Distance</dt><dd>${o.distLabel}</dd></div>
-      ${o.coords ? `<div><dt>Position</dt><dd>${o.coords}</dd></div>` : ''}
+      ${o.ra == null ? '' : `<div><dt>Position</dt><dd>RA ${fmtRA(o.ra)} · Dec ${fmtDec(o.dec)}</dd></div>`}
     </dl>
     <p class="fact">${o.fact}</p>
     <div class="nav">
@@ -194,15 +178,15 @@ function select(id, fly) {
   if (!id) { cardIn.innerHTML = ''; return Promise.resolve(); }
   renderCard(id); hint.classList.add('gone'); // the card can cover the hint, and the reader has found the markers
 
-  const [fx, fy, z] = im.spots[id];
-  return fly ? flyTo(() => centerOn(fx, fy, Math.min(z, maxS))) : Promise.resolve();
+  const [fx, fy] = at[id];
+  return fly ? flyTo(() => centerOn(fx, fy, Math.min(im.spots[id], maxS))) : Promise.resolve();
 }
 
 /* links: #m31 opens that object. Any other anchor, such as #objects, is left alone. */
 function readHash() { // an object id, null for no object, undefined when the hash is not ours
   let raw; try { raw = decodeURIComponent(location.hash.slice(1)); } catch (e) { return undefined; }
   if (!raw) return null;
-  return im.spots[raw] ? raw : undefined;
+  return raw in im.spots ? raw : undefined;
 }
 let linked = ''; // the object the address shows now
 function writeHash() {
@@ -241,7 +225,7 @@ stage.addEventListener('pointerdown', e => {
 stage.addEventListener('pointermove', e => {
   const r = stage.getBoundingClientRect();
   const fx = (e.clientX - r.left - tx) / (Wb * s), fy = (e.clientY - r.top - ty) / (Hb * s);
-  if (fx >= 0 && fx <= 1 && fy >= 0 && fy <= 1) { const [ra, dec] = inv(model, fx, fy); raEl.textContent = fmtRA(ra); decEl.textContent = fmtDec(dec); }
+  if (fx >= 0 && fx <= 1 && fy >= 0 && fy <= 1) { const [ra, dec] = toSky(sol, fx, fy); raEl.textContent = fmtRA(ra); decEl.textContent = fmtDec(dec); }
   if (!pts.has(e.pointerId)) return;
   const p = pts.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y;
   pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -325,7 +309,7 @@ function stopTour() {
 
 /* ---------- objects table ---------- */
 tbody.innerHTML = order.map(id => {
-  const o = O[id], k = o.kind.split(' · '), [ra = '', dec = ''] = o.coords.replace('RA ', '').split(' · Dec ');
+  const o = O[id], k = o.kind.split(' · '), [ra, dec] = o.ra == null ? ['', ''] : [fmtRA(o.ra), fmtDec(o.dec)];
   return `<tr data-id="${id}"><th scope="row"><a href="#${id}">${o.name}</a></th><td class="wide">${k.length > 1 ? k[0] : ''}</td><td>${k[k.length - 1]}</td>` +
     `<td class="num">${o.distLabel.replace('light-years', 'ly')}</td><td class="num wide">${ra}</td><td class="num wide">${dec}</td></tr>`;
 }).join('');
