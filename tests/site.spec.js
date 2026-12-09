@@ -50,10 +50,15 @@ const overlaps = (page, a, b) => page.evaluate(([a, b]) => {
 
 const fitsScreenWidth = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-test('the hub lists every photograph, newest first, and each entry opens its page', async ({ page }) => {
+test('the hub lists every photograph, newest first, with how many objects it marks, and each entry opens its page', async ({ page }) => {
   await page.goto('/');
   const listed = await page.locator('.entry h2 a').evaluateAll(links => links.map(a => a.getAttribute('href')));
   expect(listed).toEqual([...entries].sort((a, b) => b[1].no - a[1].no).map(([slug]) => `/${slug}/`));
+  const marked = await page.locator('.entry').evaluateAll(list => list.map(entry => [
+    entry.querySelector('h2 a').getAttribute('href'),
+    [...entry.querySelectorAll('.spec div')].find(row => row.querySelector('dt').textContent === 'Marked')?.querySelector('dd').textContent,
+  ]));
+  expect(Object.fromEntries(marked)).toEqual(Object.fromEntries(entries.map(([slug, photo]) => [`/${slug}/`, `${Object.keys(photo.spots).length} objects`])));
   expect(await fitsScreenWidth(page)).toBe(true);
   for (const [slug, photo] of entries) {
     await page.goto('/');

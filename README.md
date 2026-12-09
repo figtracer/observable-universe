@@ -44,7 +44,7 @@ No position in a picture is typed by hand. An object has sky coordinates, a phot
 ```sh
 npm run solve [-- <slug>]     # finds which piece of sky a photograph shows, from its stars alone; about 5 seconds
 npm run label [-- <slug>]     # checks every marker against the picture and lists what else is in the frame
-npm run lookup -- "<name>"    # an object's coordinates from SIMBAD, in the form the catalogue stores
+npm run lookup -- "<name>"    # an object's coordinates from SIMBAD, in the form the catalogue stores, with its distance by parallax
 ```
 
 `solve` needs [astrometry.net](https://astrometry.net) installed (`sudo apt-get install astrometry.net`, or `brew install astrometry-net`); it downloads its 11 MB star index on first use. `label` and `lookup` work without it, but `label` then cannot list objects that are not in the catalogue yet.
