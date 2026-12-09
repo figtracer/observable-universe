@@ -55,7 +55,7 @@ To label an object in a photograph:
 2. For an object not in the catalogue, add an entry to `O` in `public/assets/catalog.js`. Take `ra` and `dec` from `npm run lookup`, using the name SIMBAD knows it by, such as `"eta Cas"` or `"NGC 869"`. The coordinates in the candidate list are where the star was in 2000, which is enough to find it but can be several pixels out today. Set `star: true` for a single star. Check the distance and every fact against a source before writing them.
 3. Add the id to the photograph's `spots`, with the zoom the view flies to: 4 for a bright star, 6 for something small or faint.
 4. Run `npm run label -- <slug>` again and open `out/labels/<slug>.jpg`. The work passes when the command exits without problems and every crosshair on the sheet sits on its object. The command measures stars itself. Clusters, nebulae and galaxies have no single centre, so the sheet is the only check they get.
-5. Open the page in a browser at desktop and phone widths. Where labels collide, name the id in `leftLabels` to put its label on the left, or give it a `minz` to hide the label until the view is zoomed in.
+5. Open the page in a browser at desktop and phone widths. Where labels collide, give the id a place in `sides` (`'left'`, `'upper-left'`, `'above'` or `'below'`) to move its label from the right of the marker, or give it a `minz` to hide the label until the view is zoomed in.
 
 The rest of the catalogue follows the same idea:
 
@@ -67,7 +67,7 @@ The rest of the catalogue follows the same idea:
 ## Adding or replacing a photograph
 
 1. Put the pictures in `public/img/`: full size, a 1600 px preview, the stacked comparison and the single frame. When replacing a file, change its `?v=` number wherever it is referenced.
-2. For a new photograph, add an entry to `photos` in `public/assets/catalog.js` shaped like the others, with `spots`, `tour`, `leftLabels` and `minz` empty. Copy an existing photograph folder in `public/` to the new slug and edit its text, and add the entry to the top of the list in `public/index.html`.
+2. For a new photograph, add an entry to `photos` in `public/assets/catalog.js` shaped like the others, with `spots`, `tour`, `sides` and `minz` empty. Copy an existing photograph folder in `public/` to the new slug and edit its text, and add the entry to the top of the list in `public/index.html`.
 3. Run `npm run solve -- <slug>`, then label it as above. A replaced picture needs only the solve and the label check: its markers follow the new solution.
 4. Run `npm test`. The tests read the catalogue, so a new page is covered without changing them.
 

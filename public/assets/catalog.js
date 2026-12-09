@@ -98,6 +98,7 @@ const LINES = [['caph', 'schedar'], ['schedar', 'tiansi'], ['tiansi', 'ruchbah']
 
 // What each photograph marks. spots gives each object's zoom when the view flies to it.
 // where gives the sky position a label points at, for an object too large to have one position of its own.
+// sides puts a label somewhere other than to the right of its marker: 'left', 'upper-left', 'above' or 'below'.
 // minz hides a label until the view is zoomed in that far.
 const IMAGES = {
   wide: {
@@ -110,9 +111,9 @@ const IMAGES = {
     },
     // In the frame but not marked here, and marked in the 56 mm photograph instead: μ Cassiopeiae, because θ Cassiopeiae, 33 pixels away,
     // is brighter and `npm run label` would measure that star; and Fulu, because its marker falls on Schedar's label in the opening view.
-    where: { milkyway: { ra: 340.41, dec: 58.51 } },
+    where: { milkyway: { ra: 356.90, dec: 61.95 } }, // on the galactic plane at longitude 115.5°, between M52 and Caph
     tour: ['milkyway', 'schedar', 'achird', 'tiansi', 'polaris', 'double', 'm31', 'm33', 'almach'],
-    leftLabels: ['m33', 'mirach', 'segin', 'ngc457', 'achird', 'tiansi'],
+    sides: { milkyway: 'left', double: 'left', m33: 'above', mirach: 'left', segin: 'left', ngc457: 'above', achird: 'left', tiansi: 'left', almach: 'left', ruchbah: 'upper-left' },
     minz: {
       caph: 1.7, tiansi: 1.7, ruchbah: 1.7, segin: 1.7, m52: 1.7, ngc7789: 1.7, achird: 2.6, ngc281: 2.6, m103: 2.6, ngc457: 2.6,
       errai: 1.7, alfirk: 1.7, nembus: 1.7, miram: 1.7, alaybasan: 1.7, ngc663: 2.6, ngc752: 2.6, titawin: 2.6, kurhah: 2.6,
@@ -126,7 +127,7 @@ const IMAGES = {
       thetaCas: 4, muCas: 5, fulu: 4, castula: 4,
     },
     tour: ['schedar', 'ngc281', 'achird', 'tiansi', 'ngc457', 'm103', 'ngc663', 'segin'],
-    leftLabels: ['schedar', 'ngc663', 'fulu'],
+    sides: { ngc663: 'left', fulu: 'left', ruchbah: 'upper-left', m103: 'below', ngc457: 'above' },
     minz: { ngc663: 1.5, achird: 1.5, muCas: 1.5, castula: 1.5 },
   },
 };

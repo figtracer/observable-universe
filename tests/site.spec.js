@@ -80,6 +80,33 @@ for (const [slug, photo] of entries) {
       expect(await fitsScreenWidth(page)).toBe(true);
     });
 
+    test('in the opening view no label is covered by another label, a marker or a control', async ({ page }) => {
+      await page.goto(url);
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished))); // faint markers shrink into place
+      const covered = await page.evaluate(() => {
+        const box = el => el.getBoundingClientRect();
+        const hit = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+        // A crosshair is a plus: only its two strokes cover anything, not the square around them.
+        const strokes = spot => {
+          const r = box(spot.querySelector('svg')), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2;
+          return [{ left: r.left, right: r.right, top: y - 1, bottom: y + 1 }, { left: x - 1, right: x + 1, top: r.top, bottom: r.bottom }];
+        };
+        const stage = box(document.querySelector('.stage')), spots = [...document.querySelectorAll('.spot')];
+        const shown = spots.filter(s => !s.classList.contains('quiet') && hit(box(s.querySelector('.tag')), stage));
+        const controls = [...document.querySelectorAll('.hud-top .btn, .zoom, .readout')];
+        return shown.flatMap(s => {
+          const tag = box(s.querySelector('.tag'));
+          return [
+            ...shown.filter(o => o !== s && hit(tag, box(o.querySelector('.tag')))).map(o => `${s.dataset.id} and ${o.dataset.id} labels`),
+            ...spots.filter(o => o !== s && strokes(o).some(stroke => hit(tag, stroke))).map(o => `${s.dataset.id} label on ${o.dataset.id} marker`),
+            ...controls.filter(c => hit(tag, box(c))).map(c => `${s.dataset.id} label under ${c.id || c.className}`),
+          ];
+        });
+      });
+      expect(covered).toEqual([]);
+    });
+
     test('selecting a marker shows its details, table row and address; closing clears them', async ({ page }) => {
       await page.goto(url);
       const id = await clickableStop(page, photo);

@@ -145,8 +145,9 @@ async function check(slug) {
     console.log(`  ${r.ok ? 'ok  ' : 'FAIL'}  ${r.id.padEnd(10)} ${r.name.padEnd(22)} ${r.fx == null ? ''.padEnd(13) : `${r.fx.toFixed(4)} ${r.fy.toFixed(4)}`}  ${r.note}`);
     if (!r.ok) problems.push(`${slug}: ${r.id}: ${r.note}`);
   }
-  for (const key of ['tour', 'leftLabels']) for (const id of photo[key]) if (!(id in photo.spots)) problems.push(`${slug}: ${key} names ${id}, which the photograph does not mark`);
-  for (const id in photo.minz) if (!(id in photo.spots)) problems.push(`${slug}: minz names ${id}, which the photograph does not mark`);
+  for (const id of photo.tour) if (!(id in photo.spots)) problems.push(`${slug}: tour names ${id}, which the photograph does not mark`);
+  for (const key of ['sides', 'minz']) for (const id in photo[key]) if (!(id in photo.spots)) problems.push(`${slug}: ${key} names ${id}, which the photograph does not mark`);
+  for (const [id, side] of Object.entries(photo.sides)) if (!['left', 'upper-left', 'above', 'below'].includes(side)) problems.push(`${slug}: sides puts ${id} at ${side}, which is not a place a label can go`);
 
   // What else could be marked.
   const spare = Object.keys(objects).filter(id => !(id in photo.spots) && inFrame(locate(photo, id)));

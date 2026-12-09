@@ -130,7 +130,7 @@ function buildSpots() {
   spotsEl.innerHTML = '';
   for (const [id, [fx, fy]] of Object.entries(at)) {
     const o = O[id], d = document.createElement('div');
-    d.className = 'spot' + (im.leftLabels.includes(id) ? ' left' : '');
+    d.className = 'spot' + (im.sides[id] ? ' ' + im.sides[id] : '');
     d.style.left = fx * 100 + '%'; d.style.top = fy * 100 + '%'; d.dataset.id = id;
     d.innerHTML = `<button type="button" aria-label="${o.name}"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="under" d="${TICKS}"/><path class="over" d="${TICKS}"/></svg><span class="tag">${o.name}</span></button>`;
     $('button', d).addEventListener('click', e => { e.stopPropagation(); stopTour(); select(id, true); });
