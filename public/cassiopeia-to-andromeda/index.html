@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cassiopeia to Andromeda · Observable Universe</title>
+<meta name="description" content="A wide field of the northern sky at 17 mm, from Polaris to the Andromeda and Triangulum galaxies, stacked from 23 ten-second exposures. Zoom in and find 18 marked objects.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M16 4v8M16 20v8M4 16h8M20 16h8' stroke='%23e9e6df' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://universe.nunocgoncalves.com/cassiopeia-to-andromeda/">
+<meta property="og:title" content="Cassiopeia to Andromeda · Observable Universe">
+<meta property="og:description" content="A wide field of the northern sky at 17 mm, from Polaris to the Andromeda and Triangulum galaxies, stacked from 23 ten-second exposures.">
+<meta property="og:image" content="https://universe.nunocgoncalves.com/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/explorer.js"></script>
+</head>
+<body data-photo="cassiopeia-to-andromeda">
+
+<header class="mast">
+  <div class="wrap">
+    <a class="name" href="/">Observable Universe <span>Nuno Gonçalves</span></a>
+    <nav aria-label="Site">
+      <a href="/#photographs" aria-current="true">Photographs</a>
+      <a href="/#method">Method</a>
+      <a href="/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="first">
+    <div class="wrap title">
+      <p class="side data"><b>No. 01</b> · 8 Dec 2026</p>
+      <div class="main">
+        <h1>Cassiopeia to Andromeda</h1>
+        <p class="data">17 mm · f/2.8 · 23 × 10 s · ISO 1600</p>
+      </div>
+    </div>
+    <section class="explorer" id="explore" aria-label="The photograph, with marked objects">
+      <img class="fallback" src="/img/wide-sm.jpg?v=2" alt="Wide view from Cassiopeia to the Andromeda Galaxy, with the Milky Way running through it">
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="row">
+      <div class="side">
+        <h2>Notes</h2>
+      </div>
+      <div class="main notes">
+        <div>
+          <p>A wide field of the northern sky, about 62° across. Polaris is near the left edge. The Milky Way runs top to bottom through the middle, with the W of Cassiopeia inside it.</p>
+          <p class="dim">On the right are two other galaxies, Andromeda and Triangulum. The line from Mirach up to Andromeda follows the star hop used to find it by eye.</p>
+        </div>
+        <dl class="spec">
+          <div><dt>Date</dt><dd>8 Dec 2026, 21:30 to 21:45</dd></div>
+          <div><dt>Camera</dt><dd>Sony α6700</dd></div>
+          <div><dt>Lens</dt><dd>Tamron 17–70 mm f/2.8</dd></div>
+          <div><dt>Focal length</dt><dd>17 mm</dd></div>
+          <div><dt>Frames</dt><dd>23 × 10 s</dd></div>
+          <div><dt>Total</dt><dd>3 min 50 s</dd></div>
+          <div><dt>ISO</dt><dd>1600</dd></div>
+          <div><dt>Support</dt><dd>Tripod</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="side">
+        <h2>In the frame</h2>
+        <p>Nearest first. Select a name to find it in the photograph.</p>
+      </div>
+      <div class="main">
+        <table class="objects" id="objects">
+          <thead><tr><th scope="col">Object</th><th scope="col" class="wide">Designation</th><th scope="col">Type</th><th scope="col">Distance</th><th scope="col" class="wide">RA</th><th scope="col" class="wide">Dec</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="side">
+        <h2>One frame against the stack</h2>
+        <p>Left of the line is a single 10-second exposure, straight from the camera. Right is all 23 frames aligned, stacked and processed.</p>
+        <p>Noise falls with the square root of the frame count, so 23 frames are about five times cleaner.</p>
+      </div>
+      <div class="main">
+        <div class="compare" id="compare" style="--pos: 50%">
+          <img id="cmp-after" alt="Stacked and processed image" decoding="async">
+          <img id="cmp-before" class="before" alt="Single unprocessed frame" decoding="async">
+          <div class="divider"></div>
+          <div class="knob" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5v9L1.5 8zM10 3.5v9L14.5 8z"/></svg></div>
+          <span class="lab l">1 frame · 10 s</span>
+          <span class="lab r">23 frames · 3 min 50 s</span>
+          <input type="range" id="cmp-range" min="0" max="100" value="50" step="0.1" aria-label="Move the divider between the single frame and the stack">
+        </div>
+      </div>
+    </section>
+
+    <nav class="row pager" aria-label="More photographs">
+      <div class="side"></div>
+      <div class="main">
+        <a href="/#photographs">← All photographs</a>
+        <a href="/cassiopeia/">No. 02 · The W of Cassiopeia →</a>
+      </div>
+    </nav>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap data">
+    <span>© 2026 Nuno Gonçalves</span>
+    <span>Distances are approximate</span>
+    <a href="https://github.com/nunocgoncalves/observable-universe">Source on GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
