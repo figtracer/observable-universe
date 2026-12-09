@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://universe.nunocgoncalves.com/">
 <meta property="og:title" content="Observable Universe · Nuno Gonçalves">
 <meta property="og:description" content="Photographs of the night sky by Nuno Gonçalves, a beginner. Each entry is one picture to zoom into, with what is in the frame and how it was taken.">
-<meta property="og:image" content="https://universe.nunocgoncalves.com/img/og.jpg?v=2">
+<meta property="og:image" content="https://universe.nunocgoncalves.com/img/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
         <p class="data"><b>No. 02</b><br>8 Dec 2026</p>
       </div>
       <div class="main">
-        <a class="pic" href="/cassiopeia/"><img src="/img/tele-sm.jpg?v=2" width="1600" height="1053" alt="Close view of the constellation Cassiopeia"></a>
+        <a class="pic" href="/cassiopeia/"><img src="/img/tele-sm.jpg?v=3" width="1600" height="1053" alt="Close view of the constellation Cassiopeia"></a>
         <div class="body">
           <div>
             <h2><a href="/cassiopeia/">The W of Cassiopeia</a></h2>
@@ -72,7 +72,7 @@
         <p class="data"><b>No. 01</b><br>8 Dec 2026</p>
       </div>
       <div class="main">
-        <a class="pic" href="/cassiopeia-to-andromeda/"><img src="/img/wide-sm.jpg?v=2" width="1600" height="1067" loading="lazy" alt="Wide view from Cassiopeia to the Andromeda Galaxy, with the Milky Way running through it"></a>
+        <a class="pic" href="/cassiopeia-to-andromeda/"><img src="/img/wide-sm.jpg?v=3" width="1600" height="1067" loading="lazy" alt="Wide view from Cassiopeia to the Andromeda Galaxy, with the Milky Way running through it"></a>
         <div class="body">
           <div>
             <h2><a href="/cassiopeia-to-andromeda/">Cassiopeia to Andromeda</a></h2>
@@ -93,15 +93,16 @@
   <section class="row" id="method">
     <div class="side">
       <h2>How they are made</h2>
-      <p>The same six steps for every photograph so far.</p>
+      <p>The same seven steps for every photograph so far.</p>
     </div>
     <div class="main">
       <dl class="steps">
         <div><dt>Shoot</dt><dd>The camera sits on a tripod and takes a run of short exposures. So far each frame is 10 seconds at f/2.8 and ISO 1600, short enough that the stars stay sharp.</dd></div>
-        <div><dt>Align</dt><dd>Over 300 stars are found in each frame and matched to a reference frame. The sky turns about a degree around the pole in five minutes, so frames are rotated as well as shifted.</dd></div>
+        <div><dt>Align</dt><dd>Siril finds the stars in each frame and matches them to a reference frame. The sky turns about a degree around the pole in five minutes, so frames are rotated as well as shifted.</dd></div>
         <div><dt>Stack</dt><dd>Every pixel is averaged across all frames. Values that disagree with the rest, such as satellites, planes and hot pixels, are rejected before averaging.</dd></div>
-        <div><dt>Flatten</dt><dd>Corner darkening from the lens and the glow of the sky are modelled together and divided out, leaving a flat, dark background.</dd></div>
-        <div><dt>Calibrate</dt><dd>The colour balance is set so the average star comes out white. Orange giants stay orange, hot young stars stay blue, and hydrogen glows pink.</dd></div>
+        <div><dt>Flatten</dt><dd>GraXpert models the glow of the sky and divides it out. The lens leaves a sharp-edged ring of corner darkening that smooth models miss, so a second fit, measured in rings around the centre, removes it.</dd></div>
+        <div><dt>Denoise</dt><dd>GraXpert's neural network removes noise while keeping faint detail such as the outer disc of Andromeda.</dd></div>
+        <div><dt>Calibrate</dt><dd>Over a thousand stars in each frame are matched to the Gaia catalogue. Their known temperatures, together with the camera sensor's colour response, set the colour balance so a Sun-like star comes out white.</dd></div>
         <div><dt>Stretch</dt><dd>A gentle arcsinh curve lifts faint light by hundreds of times without blowing out bright stars, which are then toned down so the Milky Way can show.</dd></div>
       </dl>
     </div>

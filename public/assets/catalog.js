@@ -54,7 +54,7 @@ for (const k in O) O[k].id = k;
 // minz hides a label until the view is zoomed in that far.
 const IMAGES = {
   wide: {
-    src: '/img/wide.jpg?v=2', sm: '/img/wide-sm.jpg?v=2',
+    src: '/img/wide.jpg?v=3', sm: '/img/wide-sm.jpg?v=3',
     spots: {
       milkyway: [0.565, 0.10, 2.0], caph: [0.5652, 0.3576, 4], schedar: [0.5927, 0.4592, 4], achird: [0.5699, 0.4778, 5],
       navi: [0.5248, 0.4813, 4], ruchbah: [0.5130, 0.5597, 4], segin: [0.4451, 0.5925, 4], polaris: [0.0970, 0.2954, 4],
@@ -70,7 +70,7 @@ const IMAGES = {
     minz: { caph: 1.7, navi: 1.7, ruchbah: 1.7, segin: 1.7, m52: 1.7, ngc7789: 1.7, achird: 2.6, ngc281: 2.6, m103: 2.6, ngc457: 2.6 },
   },
   tele: {
-    src: '/img/tele.jpg?v=2', sm: '/img/tele-sm.jpg?v=2',
+    src: '/img/tele.jpg?v=3', sm: '/img/tele-sm.jpg?v=3',
     spots: {
       schedar: [0.8092, 0.2832, 4], achird: [0.7327, 0.3337, 4], navi: [0.5896, 0.3263, 3.5], ruchbah: [0.5408, 0.5689, 3.5],
       segin: [0.3243, 0.6481, 3.5], ngc281: [0.7742, 0.3977, 6], m103: [0.5035, 0.6128, 5], ngc457: [0.6378, 0.5816, 5],
@@ -89,11 +89,11 @@ export const photos = {
   'cassiopeia-to-andromeda': {
     ...IMAGES.wide, model: MODELS.wide, no: 1, title: 'Cassiopeia to Andromeda', focal: '17 mm',
     alt: 'Wide view from Cassiopeia to the Andromeda Galaxy, with the Milky Way running through it',
-    cmp: '/img/wide-cmp.jpg?v=2', single: '/img/wide-single.jpg?v=2',
+    cmp: '/img/wide-cmp.jpg?v=3', single: '/img/wide-single.jpg?v=2',
   },
   cassiopeia: {
     ...IMAGES.tele, model: MODELS.tele, no: 2, title: 'The W of Cassiopeia', focal: '56 mm',
     alt: 'Close view of the constellation Cassiopeia',
-    cmp: '/img/tele-cmp.jpg?v=2', single: '/img/tele-single.jpg?v=2',
+    cmp: '/img/tele-cmp.jpg?v=3', single: '/img/tele-single.jpg?v=2',
   },
 };
