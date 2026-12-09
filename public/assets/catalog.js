@@ -83,6 +83,10 @@ const O = {
     fact: 'About 220,000 light-years across, with roughly a trillion stars. It is heading our way at about 110 km/s and will merge with the Milky Way in around 4.5 billion years. Its two companion galaxies, M32 and M110, sit right beside it.', ra: 10.6847, dec: 41.2687 },
   m33: { name: 'Triangulum Galaxy', kind: 'M33 · Spiral galaxy', dist: 2.73e6, distLabel: '2.73 million light-years',
     fact: 'About 60,000 light-years across with some 40 billion stars. Under very dark skies it is one of the most distant things the naked eye can see.', ra: 23.4621, dec: 30.6602 },
+  // ra and dec from OpenNGC: SIMBAD could not be reached when this was added. Distance: 3.45 Mpc from the tip of the red giant branch
+  // (Wu et al. 2014, arXiv:1404.2987); other measurements give 3.0 to 3.9 Mpc. analysis/galaxymap.py measures its glow in the 17 mm picture.
+  ic342: { name: 'Hidden Galaxy', kind: 'IC 342 · Spiral galaxy', dist: 1.1e7, distLabel: '~11 million light-years',
+    fact: 'A spiral galaxy about two-thirds as wide in the sky as the full Moon, seen through the dust of our own Milky Way, which hides most of it. Here its centre is a faint smudge. It is the farthest thing this photograph shows: its light left about 11 million years ago.', ra: 56.7021, dec: 68.0964 },
 };
 for (const k in O) O[k].id = k;
 
@@ -107,17 +111,17 @@ const IMAGES = {
       milkyway: 2, caph: 4, schedar: 4, achird: 5, tiansi: 4, ruchbah: 4, segin: 4, polaris: 4, double: 6,
       m31: 6, m33: 6, almach: 5, mirach: 5, ngc7789: 6, m52: 6, ngc281: 6, m103: 6, ngc457: 6, ngc663: 6, ngc752: 6,
       titawin: 5, errai: 5, kurhah: 5, alaybasan: 5, thetaCas: 5, nembus: 5, yildun: 5, castula: 5, adhil: 5,
-      rho2Cep: 5, piCep: 5, veritate: 5, kappaCep: 5, and49: 5, alfirk: 5, miram: 5,
+      rho2Cep: 5, piCep: 5, veritate: 5, kappaCep: 5, and49: 5, alfirk: 5, miram: 5, ic342: 6,
     },
     // In the frame but not marked here, and marked in the 56 mm photograph instead: μ Cassiopeiae, because θ Cassiopeiae, 33 pixels away,
     // is brighter and `npm run label` would measure that star; and Fulu, because its marker falls on Schedar's label in the opening view.
     where: { milkyway: { ra: 356.90, dec: 61.95 } }, // on the galactic plane at longitude 115.5°, between M52 and Caph
-    tour: ['milkyway', 'schedar', 'achird', 'tiansi', 'polaris', 'double', 'm31', 'm33', 'almach'],
+    tour: ['milkyway', 'schedar', 'achird', 'tiansi', 'polaris', 'double', 'm31', 'm33', 'almach', 'ic342'],
     sides: { milkyway: 'left', double: 'left', m33: 'above', mirach: 'left', segin: 'left', ngc457: 'above', achird: 'left', tiansi: 'left', almach: 'left', ruchbah: 'upper-left' },
     minz: {
       caph: 1.7, tiansi: 1.7, ruchbah: 1.7, segin: 1.7, m52: 1.7, ngc7789: 1.7, achird: 2.6, ngc281: 2.6, m103: 2.6, ngc457: 2.6,
       errai: 1.7, alfirk: 1.7, nembus: 1.7, miram: 1.7, alaybasan: 1.7, ngc663: 2.6, ngc752: 2.6, titawin: 2.6, kurhah: 2.6,
-      thetaCas: 2.6, yildun: 2.6, castula: 2.6, adhil: 2.6, rho2Cep: 2.6, piCep: 2.6, veritate: 2.6, kappaCep: 2.6, and49: 2.6,
+      thetaCas: 2.6, yildun: 2.6, castula: 2.6, adhil: 2.6, rho2Cep: 2.6, piCep: 2.6, veritate: 2.6, kappaCep: 2.6, and49: 2.6, ic342: 2.6,
     },
   },
   tele: {

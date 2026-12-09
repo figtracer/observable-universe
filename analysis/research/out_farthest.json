@@ -1,0 +1,918 @@
+[
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: ρ Cas = HD 224014 = HIP 117863 (Wikipedia Rho Cassiopeiae article and search snippets agree).",
+  "spectral_type": null,
+  "v_mag": null,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "parallax_source": "Gaia DR3 parallax is negative / unusable per Kasikov et al. 2026 (A&A 708, A78); exact value not retrieved",
+  "distance_ly": 9165,
+  "distance_ly_err": null,
+  "distance_ly_low": 8154,
+  "distance_ly_high": 10111,
+  "distance_method": "co-moving group (Kasikov et al. 2026: 2.81 +0.104/-0.102 kpc); range shown is the broader literature range 2.5-3.1 kpc (van Genderen et al. 2019, adopted by Anugu et al. 2024)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": "Yellow hypergiant with pulsational variability and episodic mass-loss outbursts (Anugu et al. 2024 link surface convection cells to episodic gas ejection)",
+  "planets": null,
+  "fun_fact": "Near-infrared images from the CHARA telescope array resolved four to five bright spots on its surface, interpreted as giant convection cells.",
+  "light_left_year": -7138,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "distance": [
+    "https://arxiv.org/abs/2602.02449",
+    "https://www.aanda.org/articles/aa/full_html/2026/04/aa58527-25/aa58527-25.html",
+    "https://arxiv.org/html/2608.28829v1"
+   ],
+   "distance_range": [
+    "https://arxiv.org/abs/2408.02756"
+   ],
+   "radius": [
+    "https://arxiv.org/abs/2408.02756"
+   ],
+   "fun_fact": [
+    "https://iopscience.iop.org/article/10.3847/1538-4357/ad6b2b"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "Parallaxes are unusable: Gaia DR2 implied ~1.1 kpc, Gaia EDR3/DR3-based Bailer-Jones distance ~6.7 kpc, and Kasikov et al. 2026 report the DR3 parallax as negative. Kasikov 2.81 kpc comes from the mean parallax of a co-moving group; Anugu et al. 2024 note proper-motion mismatch with Cas OB5, so association membership is doubtful. Anugu et al. 2024 derive R = 564-700 Rsun in the near-IR for d = 2.5-3.1 kpc (radius scales with assumed distance; not entered as a single number). Wikipedia's 0.9470 +/- 0.2021 mas appears to be Gaia DR2, not DR3. Teff varies strongly (roughly 4500-8000 K over outbursts) - left null. Mass (~40 Msun on Wikipedia) not checked in primary literature - left null. Spectral type and V left null (SIMBAD not reachable; input list says F8Ia var, V 4.51).",
+  "hip": 117863,
+  "designation": "ρ Cas"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: V509 Cas = HR 8752 = HD 217476 = HIP 113561 (Wikipedia V509 Cassiopeiae designations list).",
+  "spectral_type": null,
+  "v_mag": null,
+  "parallax_mas": 0.2507,
+  "parallax_err_mas": 0.0633,
+  "parallax_source": "Gaia DR3 (as cited in Wikipedia/HandWiki infobox; not checked in the Gaia archive)",
+  "distance_ly": 10985,
+  "distance_ly_err": 414,
+  "distance_ly_low": 10571,
+  "distance_ly_high": 11399,
+  "distance_method": "co-moving group around the star (Kasikov et al. 2026: 3.368 +/- 0.127 kpc), as tabulated by Anugu et al. 2026; Gaia DR3 parallax alone (25% error) gives ~4.0 kpc",
+  "teff_k": 7900,
+  "radius_rsun": 433,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": 680000,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": "Possible B1 V companion suggested by ultraviolet spectroscopy; CHARA companion limits (dH=5.28, dK=6.48 mag) do not exclude it (Anugu et al. 2026)",
+  "variability": "Brightness stable since the 2000s with amplitude ~0.1 mag; eruptive mass-loss outbursts in the 20th century (A&A 2024, 'stable in the yellow void')",
+  "planets": null,
+  "fun_fact": "After eruptive outbursts in the 20th century, its surface temperature climbed to record highs in the early 2000s, and it has stayed remarkably stable since.",
+  "light_left_year": -8958,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://handwiki.org/wiki/Astronomy:V509_Cassiopeiae"
+   ],
+   "distance": [
+    "https://arxiv.org/html/2608.28829v1",
+    "https://arxiv.org/abs/2602.02449"
+   ],
+   "teff": [
+    "https://arxiv.org/abs/2608.28829"
+   ],
+   "radius": [
+    "https://arxiv.org/abs/2608.28829"
+   ],
+   "luminosity": [
+    "https://arxiv.org/html/2608.28829v1"
+   ],
+   "variability": [
+    "https://www.aanda.org/articles/aa/full_html/2024/06/aa48775-23/aa48775-23.html",
+    "https://arxiv.org/abs/2406.08276"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1,
+   "radius": 1
+  },
+  "caveats": "Teff 7900 K and R ~433 Rsun are the values ADOPTED by Anugu et al. 2026 (ApJ 1010, 128); radius scales with the adopted 3.37 kpc distance. L = 6.8e5 Lsun is adopted from Kasikov et al. Older literature distances (e.g. 4.81 +/- 0.43 kpc in a 2019 compilation) differ. Wikipedia mass values (10.8-25 Msun) not checked in primary literature - left null. Spectral type/V left null (SIMBAD unreachable; input says G0Ia, V 5.10).",
+  "hip": 113561,
+  "designation": "HR 8752 (V509 Cas)"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: κ Cas = HD 2905 (Wikipedia; Simón-Díaz et al. 2018 title 'early-B supergiant HD 2905'; Maíz Apellániz-type ID list in arXiv 1804.06915: κ Cas = HD 2905 = BD+61 102). HIP 2599 not independently confirmed.",
+  "spectral_type": "B1 Ia",
+  "v_mag": null,
+  "parallax_mas": 0.73,
+  "parallax_err_mas": 0.17,
+  "parallax_source": "Wikipedia infobox (cited as Gaia; which release could not be verified)",
+  "distance_ly": 4468,
+  "distance_ly_err": null,
+  "distance_ly_low": 3624,
+  "distance_ly_high": 5824,
+  "distance_method": "parallax (23% error); association distance for Cas OB14 (~1,100 pc assumed; a 2020 determination gives ~880 pc) lies just below the 1-sigma range",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": 34.5,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": "Dominant ~2.7 d (0.369 c/d) variability in photospheric lines and Hipparcos photometry (Simón-Díaz et al. 2018)",
+  "planets": null,
+  "fun_fact": "Kappa Cas is a runaway star; its wind piles up a glowing bow shock about 4 light-years ahead of it, photographed in infrared by NASA's Spitzer telescope.",
+  "light_left_year": -2441,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://en.wikipedia.org/wiki/Kappa_Cassiopeiae"
+   ],
+   "spectral_type": [
+    "https://arxiv.org/abs/1711.08994"
+   ],
+   "variability": [
+    "https://arxiv.org/abs/1711.08994",
+    "https://ui.adsabs.harvard.edu/abs/2018A&A...612A..40S"
+   ],
+   "mass": [
+    "https://arxiv.org/abs/2011.08164"
+   ],
+   "fun_fact": [
+    "https://astronomy.com/news/2014/02/the-shocking-behavior-of-a-speedy-star",
+    "https://earthsky.org/science-wire/runaway-star-creates-bow-shock-as-it-speeds-through-galaxy/"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "Mass 34.5 Msun is the pulsation-model mass that reproduces the 2.7 d period (Yadav, Joshi & Glatzel 2020, MNRAS), not a dynamical mass; models 27-44 Msun are unstable. Distance is uncertain by ~25%; other sources quote ~940 pc and Cas OB14 at ~880-1100 pc. HandWiki radius/luminosity (39 Rsun, 490,000 Lsun) had no primary source - left null. V not verified (input 4.17).",
+  "hip": 2599,
+  "designation": "κ Cas"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: φ Cas = HD 7927 per Wikipedia Phi Cassiopeiae; HIP 6242 not independently confirmed.",
+  "spectral_type": null,
+  "v_mag": null,
+  "parallax_mas": 0.3679,
+  "parallax_err_mas": 0.0169,
+  "parallax_source": "Gaia DR3 (as cited in Wikipedia infobox for the primary)",
+  "distance_ly": 8865,
+  "distance_ly_err": 408,
+  "distance_ly_low": 8476,
+  "distance_ly_high": 9292,
+  "distance_method": "parallax (4.6% error); NGC 457 (Owl Cluster) is ~2.4-3.0 kpc in the literature, consistent with membership",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": "Multiple star; a wide companion (φ Cas C) is listed separately with Gaia parallax 0.2142 +/- 0.0838 mas",
+  "variability": null,
+  "planets": null,
+  "fun_fact": "Phi Cas lies at the edge of the star cluster NGC 457, nicknamed the Owl Cluster, and may be one of its members.",
+  "light_left_year": -6838,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://en.wikipedia.org/wiki/Phi_Cassiopeiae"
+   ],
+   "cluster_distance": [
+    "https://en.wikipedia.org/wiki/NGC_457",
+    "https://arxiv.org/abs/2301.09462",
+    "https://ui.adsabs.harvard.edu/abs/1959ApJ...130..764P"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "Membership in NGC 457 is debated (Wikipedia: Gaia DR2 parallaxes consistent with the cluster; a companion has ~70% membership probability). NGC 457 distance estimates: 2.43 kpc (Wikipedia, catalogue unnamed), ~2.9-3.0 kpc (photometric 1959; Gaia EDR3 member in arXiv 2301.09462). Not applying the Gaia zero-point offset (~-0.02 to -0.04 mas for bright stars) would move the distance down by a few percent. Wikipedia radius/luminosity/Teff (263 Rsun, 170,000 Lsun, ~7,300 K) not traced to a primary paper - left null. Spectral type/V not verified (input F0Ia, V 4.95).",
+  "hip": 6242,
+  "designation": "φ Cas"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: 6 Cas = HD 223385 per Wikipedia 6 Cassiopeiae; HIP 117447 not independently confirmed.",
+  "spectral_type": "A2.5 Ia+ (Wikipedia; input list gives A3 Ia comp)",
+  "v_mag": null,
+  "parallax_mas": 0.4264,
+  "parallax_err_mas": 0.066,
+  "parallax_source": "Gaia DR3 (as cited in Wikipedia infobox)",
+  "distance_ly": 7649,
+  "distance_ly_err": null,
+  "distance_ly_low": 6624,
+  "distance_ly_high": 9785,
+  "distance_method": "parallax (15% error) as central value; range extended to 3.0 kpc to cover Cas OB5 membership (Gaia-based association distance 2.5-3 kpc, arXiv 2504.01748)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": "6 Cas is a white supergiant thought to belong to Cassiopeia OB5, a loose group of young massive stars on the Perseus spiral arm.",
+  "light_left_year": -5622,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://en.wikipedia.org/wiki/6_Cassiopeiae"
+   ],
+   "association": [
+    "https://arxiv.org/abs/2504.01748",
+    "https://en.wikipedia.org/wiki/6_Cassiopeiae"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "Gaia DR3 alone gives 2.35 kpc (1-sigma 2.03-2.75 kpc); Cas OB5 is 2.5-3 kpc (2025 Gaia study; older Hipparcos 2.0 kpc, Humphreys 1978 2.5 kpc). Wikipedia says Gaia parallaxes of association stars suggest ~9,000 ly. Radius 193 Rsun / L 200,000 Lsun on Wikipedia not traced to primary source - left null. The '+' in the spectral type may reflect a companion rather than hypergiant class (Wikipedia). V not verified (input 5.43).",
+  "hip": 117447,
+  "designation": "6 Cas"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: 9 Per = HD 14489 per Wikipedia 9 Persei; de Burgos et al. 2020 discuss HD 14489 as the A-type supergiant of their Per OB1 sample.",
+  "spectral_type": "A2 Ia",
+  "v_mag": null,
+  "parallax_mas": 0.7603,
+  "parallax_err_mas": 0.1139,
+  "parallax_source": "Gaia DR2 (Wikipedia infobox); Gaia DR3 value not retrieved; considered unreliable by de Burgos et al. 2020",
+  "distance_ly": 8154,
+  "distance_ly_err": 1305,
+  "distance_ly_low": 6849,
+  "distance_ly_high": 9459,
+  "distance_method": "association (Per OB1, d = 2.5 +/- 0.4 kpc, de Burgos et al. 2020)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": "9 Persei is a white supergiant in the Perseus OB1 association, the family of young massive stars that includes the Double Cluster.",
+  "light_left_year": -6127,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "distance": [
+    "https://arxiv.org/abs/2008.13299",
+    "https://www.aanda.org/articles/aa/abs/2020/11/aa39019-20/aa39019-20.html"
+   ],
+   "parallax": [
+    "https://en.wikipedia.org/wiki/9_Persei"
+   ],
+   "spectral_type": [
+    "https://en.wikipedia.org/wiki/9_Persei"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "de Burgos et al. 2020 call HD 14489 a parallax outlier with the largest parallax error and do not trust its Gaia astrometry (TGAS 0.45 +/- 0.94 mas). The Gaia DR2 parallax (~1.3 kpc) is NOT adopted. Per OB1 membership assumed from the association study. Wikipedia R/L (88.9 Rsun, 12,331 Lsun) are based on the rejected 1.3 kpc distance - not used. V not verified (input 5.16).",
+  "hip": 11060,
+  "designation": "9 Per"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: 10 Per = HD 14818 per Wikipedia 10 Persei and the IACOB standards paper (10 Per = HD 14818, B2 Ia standard in Per OB1).",
+  "spectral_type": "B2 Ia",
+  "v_mag": null,
+  "parallax_mas": 0.4424,
+  "parallax_err_mas": 0.0263,
+  "parallax_source": "Gaia DR3 (as cited in Wikipedia/Wikiwand infobox)",
+  "distance_ly": 7372,
+  "distance_ly_err": 440,
+  "distance_ly_low": 6959,
+  "distance_ly_high": 7838,
+  "distance_method": "parallax (5.9% error); consistent with Per OB1 at 2.5 +/- 0.4 kpc (de Burgos et al. 2020)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": "10 Persei is used by astronomers as a spectral standard for B2 supergiants, a reference star against which others are classified.",
+  "light_left_year": -5345,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://wikiwand.com/en/10_Persei"
+   ],
+   "spectral_type": [
+    "https://arxiv.org/html/2407.04163v2"
+   ],
+   "association": [
+    "https://arxiv.org/abs/2008.13299"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 2
+  },
+  "caveats": "Hipparcos 2007 parallax 0.30 +/- 0.41 mas is useless; an older Wikipedia version quoted ~3,333 pc. A Wikipedia mirror quotes 2,150 +/- 250 pc (method unstated). Distance confirmed_by=2 means Gaia DR3 parallax and Per OB1 association distance agree within errors. V not verified (input 6.25).",
+  "hip": 11279,
+  "designation": "10 Per"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: 5 Per = HR 627 = HD 13267 per Wikipedia 5 Persei.",
+  "spectral_type": "B5 Ia",
+  "v_mag": null,
+  "parallax_mas": 0.4174,
+  "parallax_err_mas": 0.0397,
+  "parallax_source": "Gaia DR3 (as cited in Wikiwand infobox)",
+  "distance_ly": 7814,
+  "distance_ly_err": 750,
+  "distance_ly_low": 7135,
+  "distance_ly_high": 8635,
+  "distance_method": "parallax (9.5% error); consistent with Per OB1 at 2.5 +/- 0.4 kpc (de Burgos et al. 2020)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": "Spectroscopic evidence of a hotter companion (IACOB); visual companions of 12th mag at 5.7\" and 13th mag at ~1'",
+  "variability": null,
+  "planets": null,
+  "fun_fact": "5 Persei is a blue-white supergiant near the Double Cluster in Perseus, and part of the same family of young massive stars.",
+  "light_left_year": -5787,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://wikiwand.com/en/5_Persei"
+   ],
+   "spectral_type": [
+    "https://en.wikipedia.org/wiki/5_Persei"
+   ],
+   "multiplicity": [
+    "https://arxiv.org/html/2407.04163v2",
+    "https://en.wikipedia.org/wiki/5_Persei"
+   ],
+   "association": [
+    "https://arxiv.org/abs/2008.13299",
+    "https://en.wikipedia.org/wiki/5_Persei"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 2
+  },
+  "caveats": "Wikipedia text quotes ~2,950 pc and an older parallax 0.64 +/- 0.36 mas; go-astronomy (AT-HYG) gives ~1,900 pc - sources disagree; the Gaia DR3 parallax is adopted. Binarity may affect astrometry. de Burgos et al. 2020 flag HD 13267 as 'LPV/SB1?'. V not verified (input 6.38).",
+  "hip": 10227,
+  "designation": "5 Per"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: HR 618 = HD 12953 = V472 Per (Wikidata Q15939690; Wikipedia list of stars in Perseus). It lies in Perseus, not Cassiopeia.",
+  "spectral_type": "A1 Ia",
+  "v_mag": 5.69,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "parallax_source": "no parallax retrieved (SIMBAD/Gaia archive unreachable)",
+  "distance_ly": 8154,
+  "distance_ly_err": 1305,
+  "distance_ly_low": 6849,
+  "distance_ly_high": 9459,
+  "distance_method": "association (Per OB1, d = 2.5 +/- 0.4 kpc, de Burgos et al. 2020, whose sample includes HD 12953)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": "Alpha Cygni variable (Wikidata; Wikipedia list of stars in Perseus)",
+  "planets": null,
+  "fun_fact": "This white supergiant pulsates slightly, a behaviour named after Deneb (Alpha Cygni), the prototype of such variable stars.",
+  "light_left_year": -6127,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "spectral_type": [
+    "https://archive.stsci.edu/prepds/iuesass_web/iweb/T3s/A/hd012953_s.html",
+    "https://en.wikipedia.org/wiki/List_of_stars_in_Perseus"
+   ],
+   "v_mag": [
+    "https://archive.stsci.edu/prepds/iuesass_web/iweb/T3s/A/hd012953_s.html"
+   ],
+   "distance": [
+    "https://arxiv.org/abs/2008.13299"
+   ],
+   "variability": [
+    "https://www.wikidata.org/wiki/Q15939690"
+   ]
+  },
+  "confirmed_by": {
+   "spectral_type": 2
+  },
+  "caveats": "Gaia DR3 parallax not obtained. Membership: de Burgos et al. 2020 state all but 4 stars of their working sample belong to the Per OB1 population; I could not confirm that HD 12953 is not one of the 4. Wikipedia list (1,821 ly) and SKY-MAP (559 pc) values are from Hipparcos-era parallaxes and are not adopted.",
+  "hip": 9990,
+  "designation": "HR 618 (V472 Per)"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: 26 Cep = HD 213087 per Wikipedia list of stars in Cepheus and Wikidata Q10940774.",
+  "spectral_type": "B0.5 Ib",
+  "v_mag": null,
+  "parallax_mas": 0.9968,
+  "parallax_err_mas": 0.0751,
+  "parallax_source": "Gaia DR2 (Wikidata); Gaia DR3 value not retrieved",
+  "distance_ly": 3272,
+  "distance_ly_err": null,
+  "distance_ly_low": 3043,
+  "distance_ly_high": 3539,
+  "distance_method": "parallax (Gaia DR2, 7.5% error) - provisional",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": -1245,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://www.wikidata.org/wiki/Q10940774"
+   ],
+   "spectral_type": [
+    "https://en.wikipedia.org/wiki/List_of_stars_in_Cepheus"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "PROVISIONAL: only a Gaia DR2 parallax was found; replace with Gaia DR3 from SIMBAD. An interstellar Ca II distance of 1,768 +/- 387 pc (Wikidata) disagrees with DR2 at ~2 sigma, so the true distance could be up to ~2 kpc. Association membership not established. V not verified (input 5.52).",
+  "hip": 110817,
+  "designation": "26 Cep"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: V373 Cas = HD 224151 = HIP 117957 = HR 9052 = BD+56 3115 = SAO 35899 (Wikipedia V373 Cassiopeiae).",
+  "spectral_type": null,
+  "v_mag": null,
+  "parallax_mas": 0.5019,
+  "parallax_err_mas": null,
+  "parallax_source": "Gaia DR3 (as cited in Wikipedia; error not retrieved)",
+  "distance_ly": 6500,
+  "distance_ly_err": 400,
+  "distance_ly_low": 6100,
+  "distance_ly_high": 6900,
+  "distance_method": "parallax (Wikipedia gives 2,000 +/- 100 pc from the Gaia DR3 value)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": 18.6,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": "Double-lined spectroscopic binary, P ~13.4 d; masses ~18.6 +/- 2.4 and 14.2 +/- 1.9 Msun (Lyubimkov et al.)",
+  "variability": "Suspected eclipsing binary; has also been described as a 'heartbeat' (eccentric-orbit) variable rather than eclipsing",
+  "planets": null,
+  "fun_fact": "This is a pair of massive hot stars, each roughly 14-19 times the Sun's mass, orbiting each other every 13.4 days.",
+  "light_left_year": -4473,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://en.wikipedia.org/wiki/V373_Cassiopeiae"
+   ],
+   "multiplicity": [
+    "https://en.wikipedia.org/wiki/V373_Cassiopeiae",
+    "https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/V373_Cassiopeiae"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "Gaia DR2 gave 0.5267 mas (~1.9 kpc), consistent. Masses come from Lyubimkov and colleagues via Wikipedia (original paper not checked); mass_msun is the primary. Wikipedia age 7-8 Myr not checked - left null. Cas OB5 membership not confirmed. Spectral type/V not verified (input B0.5IIv SB, V 6.03).",
+  "hip": 117957,
+  "designation": "HR 9052 (V373 Cas)"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: σ Cas = HD 224572 (Wikipedia Sigma Cassiopeiae; go-astronomy). HIP 118243 not independently confirmed.",
+  "spectral_type": "B1 V",
+  "v_mag": 4.88,
+  "parallax_mas": 2.7419,
+  "parallax_err_mas": 0.1491,
+  "parallax_source": "Gaia DR3, component A (as cited in Wikipedia mirror)",
+  "distance_ly": 1190,
+  "distance_ly_err": null,
+  "distance_ly_low": 1128,
+  "distance_ly_high": 1482,
+  "distance_method": "parallax of component A (5.4% error); range extended to cover component B's more precise Gaia DR3 parallax 2.2572 +/- 0.0558 mas (~1445 ly)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": "Visual double star (σ Cas A and B), both B-type",
+  "variability": null,
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": 837,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/Sigma_Cassiopeiae",
+    "https://en.wikipedia.org/wiki/Sigma_Cassiopeiae"
+   ],
+   "spectral_type": [
+    "https://go-astronomy.com/bright-star.php?Star=675"
+   ],
+   "v_mag": [
+    "https://go-astronomy.com/bright-star.php?Star=675"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "The two components of this physical pair have Gaia DR3 parallaxes that disagree by ~3 sigma (A: ~1190 ly; B: ~1445 ly). go-astronomy (AT-HYG) quotes ~1,380 ly. True distance probably 1,150-1,480 ly. Not really a supergiant; included because it is beyond ~1,000 ly.",
+  "hip": 118243,
+  "designation": "σ Cas"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: ξ Cas = HD 3901 per Wikipedia Xi Cassiopeiae and go-astronomy.",
+  "spectral_type": "B2.5 V",
+  "v_mag": null,
+  "parallax_mas": 2.9022,
+  "parallax_err_mas": 0.2368,
+  "parallax_source": "Gaia DR3 (as cited in Wikipedia infobox)",
+  "distance_ly": 1124,
+  "distance_ly_err": 92,
+  "distance_ly_low": 1039,
+  "distance_ly_high": 1224,
+  "distance_method": "parallax (8.2% error)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": 903,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/Xi_Cassiopeiae",
+    "https://go-astronomy.com/bright-star.php?Star=686"
+   ],
+   "spectral_type": [
+    "https://en.wikipedia.org/wiki/Xi_Cassiopeiae"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 2
+  },
+  "caveats": "Hipparcos 2.28 +/- 0.51 mas (~1,400 ly) agrees with Gaia DR3 within ~1.1 sigma (confirmed_by=2). Alternative spectral type B3 IV. A main-sequence B star, not a supergiant. V not verified (input 4.80).",
+  "hip": 3300,
+  "designation": "ξ Cas"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: 1 Cas = HD 218376 per Wikipedia 1 Cassiopeiae and in-the-sky.org (Gaia EDR3 2013382713057701248).",
+  "spectral_type": "B0.5 IV (go-astronomy / BSC); Wikipedia gives B0.5 III",
+  "v_mag": null,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "parallax_source": "Gaia EDR3/DR3 distance 440.8 pc (in-the-sky.org); exact DR3 parallax not retrieved (AT-HYG notes parallax/error = 25)",
+  "distance_ly": 1438,
+  "distance_ly_err": null,
+  "distance_ly_low": 1380,
+  "distance_ly_high": 1495,
+  "distance_method": "parallax (Gaia EDR3/DR3, ~4% error)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": 589,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "distance": [
+    "https://in-the-sky.org/data/object.php?id=TYC3997-2306-1",
+    "https://go-astronomy.com/bright-star.php?Star=669"
+   ],
+   "hipparcos": [
+    "https://en.wikipedia.org/wiki/1_Cassiopeiae"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 2
+  },
+  "caveats": "Hipparcos parallax 2.89 +/- 0.13 mas (~1,130 ly; used by HYG) disagrees with Gaia (implied ~2.27 mas) by >4 sigma. Two sites (in-the-sky EDR3, go-astronomy DR3 ~1,440 ly) agree, but both derive from the same Gaia solution. Range is +/-4% from parallax/error = 25. V not verified (input 4.84).",
+  "hip": 114104,
+  "designation": "1 Cas"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: ψ And = HD 223047 = WDS 23460+4625 per Wikipedia Psi Andromedae and the ULB Multiple Star Catalogue.",
+  "spectral_type": "G5 Ib (+ B9 companion)",
+  "v_mag": null,
+  "parallax_mas": 1.6352,
+  "parallax_err_mas": 0.1627,
+  "parallax_source": "Gaia DR3 (as cited in Wikipedia infobox)",
+  "distance_ly": 1995,
+  "distance_ly_err": 200,
+  "distance_ly_low": 1814,
+  "distance_ly_high": 2215,
+  "distance_method": "parallax (10% error)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": "Close pair with a B9 star at 0.28\"; further companions claimed but unconfirmed (MSC flags hierarchy as unconfirmed)",
+  "variability": null,
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": 32,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://en.wikipedia.org/wiki/Psi_Andromedae",
+    "https://go-astronomy.com/bright-star.php?Star=19"
+   ],
+   "multiplicity": [
+    "https://astro.ulb.ac.be/msc/system/23460+4625/",
+    "https://en.wikipedia.org/wiki/Psi_Andromedae"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "Hipparcos 3.25 +/- 0.47 mas (~1,000 ly, used by HYG) disagrees with Gaia DR3 by ~3 sigma; the 0.28\" companion may disturb either astrometric solution. V not verified (input 4.97).",
+  "hip": 117221,
+  "designation": "ψ And"
+ },
+ {
+  "proper": null,
+  "identity_check": "SIMBAD was unreachable from this session (network block); identity cross-checked only via search-indexed Wikipedia/catalogue pages: HR 8726 = HD 216946 = V424 Lac per Wikipedia V424 Lacertae and arXiv 2607.19812 title. It lies in Lacerta.",
+  "spectral_type": "K5 Ib (M0 Iab var in Hipparcos-era classification)",
+  "v_mag": null,
+  "parallax_mas": 1.4018,
+  "parallax_err_mas": 0.1129,
+  "parallax_source": "Gaia DR3 (as cited in Wikipedia mirror)",
+  "distance_ly": 2327,
+  "distance_ly_err": 188,
+  "distance_ly_low": 2153,
+  "distance_ly_high": 2530,
+  "distance_method": "parallax (8% error)",
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": "Low-amplitude long-period radial-velocity variations (Lee et al. 2014; 2026 follow-up arXiv 2607.19812)",
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": -300,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {
+   "parallax": [
+    "https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/V424_Lac"
+   ],
+   "hipparcos": [
+    "https://arxiv.org/abs/1405.5955"
+   ],
+   "variability": [
+    "https://arxiv.org/abs/1405.5955",
+    "https://arxiv.org/abs/2607.19812"
+   ]
+  },
+  "confirmed_by": {
+   "distance": 1
+  },
+  "caveats": "Hipparcos 2.04 +/- 0.26 mas (~490 pc, Lee et al. 2014) and Gaia DR2 1.5762 +/- 0.1858 mas (~630 pc) are lower distances; DR3 adopted. Physical parameters of the 2026 paper not retrieved. V not verified (input 4.99).",
+  "hip": 113288,
+  "designation": "HR 8726 (V424 Lac)"
+ },
+ {
+  "proper": null,
+  "identity_check": "NOT VERIFIED: SIMBAD unreachable and web-search budget exhausted before this star was researched.",
+  "spectral_type": null,
+  "v_mag": null,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "parallax_source": null,
+  "distance_ly": null,
+  "distance_ly_err": null,
+  "distance_ly_low": null,
+  "distance_ly_high": null,
+  "distance_method": null,
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": null,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {},
+  "confirmed_by": {},
+  "caveats": "No research completed. Input (HYG) spectral type A1III and the HYG placeholder distance are unverified; HYG has no usable parallax for this star. All fields left null. A luminosity-class-III giant at this magnitude would normally have a good parallax, so the HYG class may be wrong (possibly a supergiant).",
+  "hip": 330,
+  "designation": "9 Cas"
+ },
+ {
+  "proper": null,
+  "identity_check": "NOT VERIFIED: SIMBAD unreachable and web-search budget exhausted before this star was researched.",
+  "spectral_type": null,
+  "v_mag": null,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "parallax_source": null,
+  "distance_ly": null,
+  "distance_ly_err": null,
+  "distance_ly_low": null,
+  "distance_ly_high": null,
+  "distance_method": null,
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": null,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {},
+  "confirmed_by": {},
+  "caveats": "No research completed. Input (HYG) spectral type A4III and the HYG placeholder distance are unverified; HYG has no usable parallax for this star. All fields left null. A luminosity-class-III giant at this magnitude would normally have a good parallax, so the HYG class may be wrong (possibly a supergiant).",
+  "hip": 2876,
+  "designation": "HR 146"
+ },
+ {
+  "proper": null,
+  "identity_check": "NOT VERIFIED: SIMBAD unreachable and web-search budget exhausted before this star was researched.",
+  "spectral_type": null,
+  "v_mag": null,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "parallax_source": null,
+  "distance_ly": null,
+  "distance_ly_err": null,
+  "distance_ly_low": null,
+  "distance_ly_high": null,
+  "distance_method": null,
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": null,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {},
+  "confirmed_by": {},
+  "caveats": "No research completed. Input (HYG) spectral type K5Ib and the HYG placeholder distance are unverified; HYG has no usable parallax for this star. All fields left null.",
+  "hip": 3988,
+  "designation": "HR 237"
+ },
+ {
+  "proper": null,
+  "identity_check": "NOT VERIFIED: SIMBAD unreachable and web-search budget exhausted before this star was researched.",
+  "spectral_type": null,
+  "v_mag": null,
+  "parallax_mas": null,
+  "parallax_err_mas": null,
+  "parallax_source": null,
+  "distance_ly": null,
+  "distance_ly_err": null,
+  "distance_ly_low": null,
+  "distance_ly_high": null,
+  "distance_method": null,
+  "teff_k": null,
+  "radius_rsun": null,
+  "radius_err": null,
+  "mass_msun": null,
+  "luminosity_lsun": null,
+  "vsini_kms": null,
+  "rotation_period_days": null,
+  "rotation_method": null,
+  "age_myr": null,
+  "multiplicity": null,
+  "variability": null,
+  "planets": null,
+  "fun_fact": null,
+  "light_left_year": null,
+  "earth_event": null,
+  "earth_event_source": null,
+  "sources": {},
+  "confirmed_by": {},
+  "caveats": "No research completed. Input (HYG) spectral type K5Ia0-a... and the HYG placeholder distance are unverified; HYG has no usable parallax for this star. All fields left null.",
+  "hip": 8626,
+  "designation": "HIP 8626 (HD 11092)"
+ }
+]
