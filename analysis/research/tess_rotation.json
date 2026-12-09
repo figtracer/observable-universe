@@ -6,7 +6,7 @@
    "name": "HR 8832",
    "tic": 283722336,
    "claimed_days": 42,
-   "method": "Zeeman-Doppler imaging / spectropolarimetry with Narval (Folsom et al. 2018); also 41.3\u00b12.8 d (Hon et al. 2025) and 43.2 d (2015)",
+   "method": "Spectropolarimetry and Zeeman-Doppler imaging with Narval (Folsom et al. 2018, which confirms the 42-d period); also 41.3 \u00b1 2.8 d (Li et al. 2025)",
    "sectors": [
     "s0017",
     "s0024",
@@ -35,42 +35,46 @@
    "amplitude_ppm": 146
   },
   {
-   "hip": 7513,
-   "name": "\u03c5 And",
-   "tic": 189576919,
-   "claimed_days": 7.3,
-   "method": "Spectropolarimetric/Ca II monitoring (Simpson et al. 2010, MNRAS); disputed \u2014 a 12-d spectroscopic period (Henry et al.) also exists",
+   "hip": 8362,
+   "name": "HR 511",
+   "tic": 373694425,
+   "claimed_days": 22.32,
+   "method": "Gaussian-process fit to rotationally modulated activity in NEID radial velocities (Gupta et al. 2026, NEID Earth Twin Survey VI, arXiv 2609.32097, submitted); agrees with 22.14 \u00b1 0.55 d from Mount Wilson Ca II H&K (Olspert et al. 2018), 21.7 d from photometry (Gaidos et al. 2000) and 23 d (Baliunas et al. 1996), as quoted there",
    "sectors": [
-    "s0017",
+    "s0018",
+    "s0024",
+    "s0025",
+    "s0052",
     "s0058",
-    "s0085"
+    "s0085",
+    "s0086"
    ],
    "strongest_periods": [
-    3.5841,
-    4.4584,
-    8.2924,
-    2.7448,
-    4.9354
+    5.8935,
+    10.3336,
+    6.9008,
+    13.6985,
+    4.8158
    ],
-   "strongest_power": 0.1085,
+   "strongest_power": 0.0646,
    "at_claimed": {
-    "period": 7.5188,
-    "power": 0.0655,
-    "power_rank": 222
+    "period": 22.9363,
+    "power": 0.0028,
+    "power_rank": 4031
    },
    "at_half": {
-    "period": 3.5841,
-    "power": 0.1085,
-    "power_rank": 0
+    "period": 11.0264,
+    "power": 0.0623,
+    "power_rank": 4
    },
-   "amplitude_ppm": 134
+   "amplitude_ppm": 263
   },
   {
    "hip": 746,
    "name": "\u03b2 Cas",
    "tic": 396298498,
-   "claimed_days": 1.12,
-   "method": "From CHARA/MIRC interferometric imaging (Che et al. 2011, ApJ 732, 68): nearly pole-on (i = 19.9\u00b11.9\u00b0), equatorial velocity ~206 km/s, ~92 % of critical rotation (as summarised in arXiv:1204.2572)",
+   "claimed_days": 0.89,
+   "method": "Interferometric imaging with CHARA/MIRC (Che et al. 2011, ApJ 732, 68, Table 3): 1.12 (+0.03/\u22120.04) rotations per day, i.e. a period of 0.89 d (21.4 h); inclination 19.9 \u00b1 1.9\u00b0, 92 % of critical rotation",
    "sectors": [
     "s0017",
     "s0018",
@@ -91,14 +95,14 @@
    ],
    "strongest_power": 0.968,
    "at_claimed": {
-    "period": 1.144,
+    "period": 0.8696,
     "power": 0.0,
-    "power_rank": 28549
+    "power_rank": 30433
    },
    "at_half": {
-    "period": 0.5622,
+    "period": 0.4564,
     "power": 0.0,
-    "power_rank": 38426
+    "power_rank": 40984
    },
    "amplitude_ppm": 6934
   },
@@ -136,7 +140,7 @@
    "name": "\u03b1 Lac",
    "tic": 468816607,
    "claimed_days": 0.7085,
-   "method": "TESS photometry ('TESS Detection of Rotation in the A1V Star \u03b1 Lacertae', cited by Wikipedia)",
+   "method": "TESS photometry (Kawaler 2021, RNAAS 5, 258)",
    "sectors": [
     "s0016",
     "s0017",

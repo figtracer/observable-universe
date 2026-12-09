@@ -7,7 +7,7 @@ its own plate solution (public/assets/solutions.js), like every other marker, an
 star measured in the picture: a star the site's solution would place more than the label tolerance from it is left out.
 usage: build_site_data.py
 """
-import json, os, re, csv, pickle, numpy as np
+import json, os, re, csv, numpy as np
 from paths import *
 from verify2 import GRK
 from sky import SLUG, site_solution, site_to_picture
@@ -30,14 +30,7 @@ to_picture = site_to_picture
 
 
 # ---------- catalogues ----------
-c = pickle.load(open(f'{CAT}/athyg_field.pkl', 'rb')); cols = c['cols']
-athyg = {str(r[cols.index('hip')]): dict(zip(cols, r)) for r in c['rows'] if r[cols.index('hip')]}
 hyg = {r['hip']: r for r in csv.DictReader(open(f'{CAT}/hyg.csv')) if r['hip']}
-bsc = {}
-for b in json.load(open(f'{CAT}/bsc5.json')):
-    if b.get('HD'):
-        v = str(b.get('RotVel') or '').strip()
-        bsc[str(b['HD'])] = int(v) if v.isdigit() else None
 
 stars = {}
 for n in ['wide', 'tele']:
@@ -46,24 +39,10 @@ for n in ['wide', 'tele']:
             e = stars.setdefault(s['id'], dict(s, photos={}))
             e['photos'][n] = dict(cx=s['cx'], cy=s['cy'], off=s['offset'], snr=s['snr'])
 
-# faint nearby stars below the verification limit, measured the same way (spotcheck.py)
+# faint nearby stars below the verification limit, measured the same way (spotcheck.py). They are reported with the
+# proper-motion checks, not shown as stars: they were checked for position and signal only.
 spot = json.load(open(f'{W}/spotcheck.json'))
 SPOT_HIP = {'Groombridge 34 A': '1475', 'HIP 4856 (M3.5 V)': '4856', 'Kruger 60': '110893'}
-for lab, meas in spot.items():
-    hip = SPOT_HIP.get(lab)
-    if not hip:
-        continue
-    for m in meas:
-        if m['offset_2026'] > 2 or m['snr'] < 8:
-            continue
-        d = athyg[hip]
-        dt = NOW - 2000.0
-        ra26 = d['ra'] + d['pmra'] * dt / 3.6e6 / np.cos(np.radians(d['dec'])); de26 = d['dec'] + d['pmde'] * dt / 3.6e6
-        e = stars.setdefault(str(d['id']), dict(id=str(d['id']), hip=hip, hd=d['hd'], ra=ra26, dec=de26, v=m['v'], bv=d['ci'],
-                                                 dist_ly=float(d['dist']) * 3.26156, dist_src=d['dist_src'], proper=d['proper'],
-                                                 designation=f'HIP {hip}', spect=d['spect'], photos={}))
-        e['photos'][m['image']] = dict(cx=m['x'], cy=m['y'], off=m['offset_2026'], snr=m['snr'])
-
 
 def dist_for(s):
     """Hipparcos 2007 (via HYG) for V<=4, where Gaia is unreliable; otherwise the AT-HYG choice (Gaia DR3 where available)."""
@@ -88,8 +67,7 @@ rows = []
 for k, s in sorted(stars.items(), key=lambda kv: kv[1]['v']):
     d, src = dist_for(s)
     rows.append([round(s['ra'], 4), round(s['dec'], 4), round(s['v'], 2), None if s['bv'] is None else round(float(s['bv']), 2), d, src,
-                 s['proper'] or '', nice_name(s), (s['spect'] or '').strip(), str(s['hip'] or ''), s['photos'].get('wide', 0), s['photos'].get('tele', 0),
-                 bsc.get(str(s['hd'] or '')), s])
+                 s['proper'] or '', nice_name(s), (s['spect'] or '').strip(), str(s['hip'] or ''), s['photos'].get('wide', 0), s['photos'].get('tele', 0), s])
 by_hip = {r[9]: r for r in rows if r[9]}
 # ---------- featured (researched) cards ----------
 COL = [('O', 'Blue'), ('B', 'Blue-white'), ('A', 'White'), ('F', 'Yellow-white'), ('G', 'Yellow'), ('K', 'Orange'), ('M', 'Red')]
@@ -98,7 +76,7 @@ merged = json.load(open(f'{W}/merged.json'))
 tess = {str(t['hip']): t for t in json.load(open(f'{RESEARCH}/tess_rotation.json'))['stars'] if t.get('strongest_periods')}
 tess_ok = {h: t['strongest_periods'][0] for h, t in tess.items() if abs(t['strongest_periods'][0] - t['claimed_days']) / t['claimed_days'] < 0.01}
 # AT-HYG distances known to be wrong for these stars (bright, binary or supergiant Gaia solutions; see research caveats)
-IGNORE_ATHYG = {'7918', '3504', '113726', '117863', '6242'}
+IGNORE_ATHYG = {'7918', '3504', '113726', '117863', '6242', '113561', '117447', '118243', '10064'}
 # Gaia corrupted by binarity: Hipparcos only, error unknown
 FORCE_UNCERTAIN = {'3504': (630, 780)}
 
@@ -120,7 +98,12 @@ def fmt(x, nd=0):
 
 
 def year_text(y):
-    return f'{-y:,} BC' if y < 0 else f'{y}'
+    return f'{-y:,} BC' if y < 0 else f'AD {y}' if y < 1000 else f'{y}'
+
+
+def num(x, big):
+    """Two significant figures below 1, one decimal below `big`, none above it."""
+    return f'{x:.2g}' if x < 1 else fmt(x, 1 if x < big else 0)
 
 
 featured = {}
@@ -174,14 +157,14 @@ for s in merged:
     T, Rr, L = s.get('teff_k'), s.get('radius_rsun'), s.get('luminosity_lsun')
     sb_ok = not (T and Rr and L) or 0.75 < (L / (Rr ** 2 * (T / 5772) ** 4)) < 1.33
     if Rr and sb_ok:
-        facts.append(['Size', f'{fmt(Rr, 1 if Rr < 20 else 0)} × the Sun’s width'])
+        facts.append(['Size', f'{num(Rr, 20)} × the Sun’s width'])
     if s.get('mass_msun'):
-        facts.append(['Mass', f'{fmt(s["mass_msun"], 1 if s["mass_msun"] < 20 else 0)} × the Sun'])
+        facts.append(['Mass', f'{num(s["mass_msun"], 20)} × the Sun'])
     if T and sb_ok:
         facts.append(['Surface', f'{fmt(round(T, -1))} K (Sun 5,772 K)'])
     if L and sb_ok:
-        facts.append(['Light output', f'{fmt(L, 1 if L < 10 else 0)} × the Sun'])
-    P = s.get('rotation_period_days'); vs = s.get('vsini_kms') or cat[12]
+        facts.append(['Light output', f'{num(L, 10)} × the Sun'])
+    P = s.get('rotation_period_days'); vs = s.get('vsini_kms')
     if P and vs and Rr and P > 1.15 * 50.6 * Rr / vs:   # equator would have to move slower than v sin i allows
         P = None
     if P:
@@ -189,7 +172,7 @@ for s in merged:
         facts.append(['Spin', (f'once every {P * 24:.0f} hours' if P < 2 else f'once every {fmt(P, 2 if P < 10 else 0)} days')
                       + ((f' (TESS: {seen * 24:.1f} hours)' if P < 2 else f' (TESS: {fmt(seen, 2)} days)') if seen else '')])
     elif vs:
-        facts.append(['Spin', f'at least {fmt(vs)} km/s at the equator (Sun 2 km/s)'])
+        facts.append(['Spin', f'at least {fmt(vs, 1 if vs < 10 else 0)} km/s at the equator (Sun 2 km/s)'])
     if s.get('age_myr') and s['age_myr'] >= 1:
         a = s['age_myr']
         facts.append(['Age', f'about {fmt(a / 1000, 1)} billion years' if a >= 1000 else f'about {fmt(a)} million years'])
@@ -227,7 +210,7 @@ for n, slug in SLUG.items():
     sol = SITE_SOL[slug]; tol = TOLERANCE * sol['w']; col = 10 if n == 'wide' else 11
     kinds, out_rows, feats, gaps, dropped = [], [], {}, [], []
     for r in rows:
-        ph, s = r[col], r[13]
+        ph, s = r[col], r[12]
         if not ph:
             continue
         x, y = to_picture(sol, s['ra'], s['dec'])
@@ -255,7 +238,8 @@ for n, slug in SLUG.items():
     summary = dict(measured=vs['n_measured'], passed=len(out_rows) + len(dropped), shown=len(out_rows), left_out=len(dropped), anchors=vs['anchors'],
                    held_out_median_px=vs['cv_median_px'], held_out_p95_px=vs['cv_p95_px'],
                    held_out_median_arcsec=round(vs['cv_median_px'] * deg_px * 3600, 1), arcsec_per_px=round(deg_px * 3600, 1),
-                   decoys=dec['decoys'], decoy_pass_rate=dec['rate'], site_solution_median_px=round(float(np.median(g)), 2),
+                   decoys=dec['decoys'], decoy_pass_rate=dec['rate'], decoys_passed=dec['false_verified'], decoys_passed_near_star=dec['near_star_passed'],
+                   decoys_far=dec['far_from_stars'], decoys_far_passed=dec['far_from_stars_passed'], site_solution_median_px=round(float(np.median(g)), 2),
                    site_solution_p95_px=round(float(np.percentile(g, 95)), 2), tolerance_px=round(tol, 1),
                    researched=len(feats), moving=pm_n, moving_closer_to_2026=pm_closer, proper_motion=pm)
     results['site_solution'][n] = dict(summary, dropped=dropped)

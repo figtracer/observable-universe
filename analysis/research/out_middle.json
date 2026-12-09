@@ -3,21 +3,21 @@
   "hip": 14328,
   "designation": "γ Per",
   "proper": null,
-  "identity_check": "Gamma Persei = HD 18925 = HIP 14328 = HR 915 (cross-ids in Wikipedia article; Hipparcos parallax matches HYG distance 243.2 ly)",
+  "identity_check": "Gamma Persei = HD 18925 = HIP 14328 = HR 915; SIMBAD * gam Per, Gaia DR3 447071293401293056 (cross-ids checked in SIMBAD)",
   "spectral_type": "G8 III + A2 V",
   "v_mag": 2.91,
-  "parallax_mas": 13.41,
-  "parallax_err_mas": 0.51,
-  "parallax_source": "Hipparcos 2007 (van Leeuwen); star brighter than V≈3 so Gaia not used",
-  "distance_ly": 243.2,
-  "distance_ly_err": 9.2,
-  "distance_method": "parallax",
+  "parallax_mas": 14.735,
+  "parallax_err_mas": 0.188,
+  "parallax_source": "Orbital parallax from the combined visual and spectroscopic orbit (Groenewegen 2023, A&A 669, A4, Table 2). Gaia DR3 gives 14.125±0.768 mas with RUWE 10.8 (not used); Hipparcos 2007 gives 13.41±0.51 mas",
+  "distance_ly": 221.3,
+  "distance_ly_err": 2.8,
+  "distance_method": "parallax (orbital)",
   "teff_k": null,
   "radius_rsun": null,
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 1.61,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -25,12 +25,16 @@
   "variability": "Eclipsing; eclipses last about two weeks and recur every 14.6 years",
   "planets": null,
   "fun_fact": "Gamma Persei is a giant star with a hotter companion that passes behind it only once every 14.6 years; the first such eclipse ever seen was in 1990.",
-  "light_left_year": 1784,
-  "earth_event": "John Goodricke began observing Delta Cephei (also in this photo) and found that its brightness varies, the first known Cepheid",
-  "earth_event_source": "https://www.aavso.org/vsots_delcep",
+  "light_left_year": 1806,
+  "earth_event": "Admiral Nelson’s fleet defeated the French and Spanish navies at the Battle of Trafalgar (October 1805)",
+  "earth_event_source": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar",
   "sources": {
    "parallax": [
-    "https://en.wikipedia.org/wiki/Gamma_Persei"
+    "https://ui.adsabs.harvard.edu/abs/2023A%26A...669A...4G/abstract",
+    "https://arxiv.org/abs/2210.14734"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2024A%26A...692A.189R/abstract"
    ],
    "orbit": [
     "https://en.wikipedia.org/wiki/Gamma_Persei",
@@ -40,18 +44,18 @@
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Gaia gives a larger parallax (about 14.1–14.7 mas, ~221–231 ly) but the star is too bright for reliable Gaia astrometry. Component masses are disputed (estimates range from 2.7+1.65 to 4.7+2.75 Msun; Diamant et al. 2023 give 3.6 + 2.4 Msun), so mass is left null. A 2026 preprint (arXiv:2602.00896) proposes the giant is a merger product (blue straggler)."
+  "caveats": "Distance basis changed from Hipparcos 2007 (13.41±0.51 mas, 243 ly) to the orbital parallax 14.735±0.188 mas (Groenewegen 2023), because the Gaia DR3 solution has RUWE 10.8. v sin i 1.61 km/s is for the G giant (2024A&A...692A.189R, spectral fit); the old 50 km/s value is not used. Component masses are disputed (estimates range from 2.7+1.65 to 4.7+2.75 Msun; Diamant et al. 2023 give 3.6 + 2.4 Msun), so mass is left null. A 2026 preprint (arXiv:2602.00896) proposes the giant is a merger product (blue straggler). The WGSN list on exopla.net gives the names Shugi (Aa) and Enmesharra (Ab), adopted 2026-11-19; not yet on the IAU web page, so not used here."
  },
  {
   "hip": 13531,
   "designation": "τ Per",
   "proper": null,
-  "identity_check": "Tau Persei = HD 17878 = HIP 13531 = HR 854 (Wikipedia cross-ids; parallax matches HYG 254.2 ly)",
+  "identity_check": "Tau Persei = HD 17878 = HIP 13531 = HR 854; SIMBAD * tau Per, Gaia DR3 441161693272718336",
   "spectral_type": "G8 III + A (catalogue type G4III)",
   "v_mag": 3.93,
   "parallax_mas": 12.83,
   "parallax_err_mas": 0.36,
-  "parallax_source": "Hipparcos 2007 (van Leeuwen)",
+  "parallax_source": "Hipparcos 2007 (van Leeuwen). Gaia DR3 gives 12.373±0.232 mas but with RUWE 9.0 (not used)",
   "distance_ly": 254.2,
   "distance_ly_err": 7.1,
   "distance_method": "parallax",
@@ -60,7 +64,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 3.9,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -73,7 +77,11 @@
   "earth_event_source": "https://www.britannica.com/event/Boston-Tea-Party",
   "sources": {
    "parallax": [
+    "https://ui.adsabs.harvard.edu/abs/2007A%26A...474..653V/abstract",
     "https://en.wikipedia.org/wiki/Tau_Persei"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2008AJ....135..209M/abstract"
    ],
    "orbit": [
     "https://en.wikipedia.org/wiki/Tau_Persei"
@@ -82,7 +90,7 @@
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Gaia DR3 parallax not checked (could not reach SIMBAD/Gaia); Hipparcos used. Spectral type of primary given as G8 III / G8 IIIa in Wikipedia versus G4III in HYG. Orbital period quoted from Wikipedia only."
+  "caveats": "Gaia DR3 (12.37±0.23 mas, 264 ly) has RUWE 9.0, probably disturbed by the 4.15-year orbit, so Hipparcos 2007 is kept; the two agree within about 1σ. v sin i 3.9 km/s is for the giant (Massarotti et al. 2008); Gray (1982) gives 3.6±0.5 km/s. The 25 km/s in the Yale catalogue is a 1970 upper limit. Spectral type of the primary is G8 III (SIMBAD: G8III+A7V) versus G4III in HYG. Orbital period quoted from Wikipedia only."
  },
  {
   "hip": 116076,
@@ -93,7 +101,7 @@
   "v_mag": 5.22,
   "parallax_mas": 13.1681,
   "parallax_err_mas": 0.0727,
-  "parallax_source": "Gaia DR3 (as quoted in Wikipedia infobox)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 0.94)",
   "distance_ly": 247.7,
   "distance_ly_err": 1.4,
   "distance_method": "parallax",
@@ -102,20 +110,24 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 1.63,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
   "multiplicity": null,
   "variability": null,
-  "planets": "14 And b (Spe): minimum mass about 3.6 Jupiter masses (Teng et al. 2023; 4.8 MJup in the 2008 discovery paper), orbital period about 186.8 days, discovered 2008 by Sato et al. (Okayama Planet Search). Teng et al. 2023 found the radial-velocity signal correlates with stellar activity, casting doubt on the planet.",
+  "planets": "A giant planet, Spe, was reported in 2008, but a 2023 study found its signal follows the star’s own activity; 14 And b: minimum mass about 3.6 Jupiter masses (Teng et al. 2023; 4.8 MJup in the 2008 discovery paper), orbital period about 186.8 days, discovered 2008 by Sato et al. (Okayama Planet Search). Teng et al. 2023 found the radial-velocity signal correlates with stellar activity, casting doubt on the planet; Spaeth et al. 2024 list it among doubtful planets.",
   "fun_fact": "In 2015 the IAU let the public name this star and its planet: Veritate ('where there is truth') and Spe ('where there is hope').",
   "light_left_year": 1779,
   "earth_event": "Captain James Cook was killed at Kealakekua Bay, Hawaii (February 1779)",
   "earth_event_source": "https://www.britannica.com/biography/James-Cook",
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+116076",
     "https://en.wikipedia.org/wiki/14_Andromedae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2015A%26A...574A..50J/abstract"
    ],
    "planet": [
     "https://exoplanetarchive.ipac.caltech.edu/overview/14%20And",
@@ -127,27 +139,29 @@
    "distance": 1,
    "planet_period": 2
   },
-  "caveats": "Planet status disputed by Teng et al. 2023. Stellar mass estimates disagree widely (0.9–2.2 Msun), so mass/radius left null. Hipparcos (Sato 2008) gave 13.09±0.71 mas, consistent. Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "Planet status disputed by Teng et al. 2023. Stellar mass estimates disagree widely (0.9–2.2 Msun), so mass/radius left null. Hipparcos (Sato 2008) gave 13.09±0.71 mas, consistent. v sin i 1.63±0.47 km/s (Jofré et al. 2015); the 19 km/s in the Yale catalogue is a 1970 upper limit."
  },
  {
   "hip": 1366,
   "designation": "θ And",
   "proper": null,
-  "identity_check": "Theta Andromedae = HD 1280 = HIP 1366 = HR 63 (Wikipedia/go-astronomy cross-ids)",
+  "identity_check": "Theta Andromedae = HD 1280 = HIP 1366 = HR 63; SIMBAD * tet And, Gaia DR3 379662675036095232",
   "spectral_type": "A2 V",
   "v_mag": 4.61,
   "parallax_mas": 18.8747,
   "parallax_err_mas": 0.4251,
-  "parallax_source": "Gaia DR3 (Wikipedia infobox; go-astronomy/AT-HYG v3.2 Gaia DR3 distance 173 ly agrees)",
+  "parallax_source": "Gaia DR3 18.875±0.425 mas (RUWE 2.84). The parallaxes disagree: Hipparcos 2007 10.56±0.96, Hipparcos 1997 12.88±1.31, Gaia DR2 15.69±0.38 mas",
   "distance_ly": 172.8,
   "distance_ly_err": 3.9,
+  "distance_ly_low": 169,
+  "distance_ly_high": 340,
   "distance_method": "parallax",
   "teff_k": null,
   "radius_rsun": null,
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 102,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -160,27 +174,31 @@
   "earth_event_source": null,
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+1366",
     "https://en.wikipedia.org/wiki/Theta_Andromedae",
-    "https://go-astronomy.com/bright-star.php?Star=23"
+    "https://ui.adsabs.harvard.edu/abs/2007A%26A...474..653V/abstract"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002A%26A...393..897R/abstract"
    ]
   },
   "confirmed_by": {
-   "distance": 2
+   "distance": 1
   },
-  "caveats": "Large disagreement between catalogues: Hipparcos 2007 gives 10.56±0.96 mas (~310 ly, the HYG value used to select this star as 'middle distance'); Gaia DR3 gives 18.87±0.43 mas (~173 ly). Gaia is adopted per the brief and is the more physically consistent value for an A2 V star (it implies M_V≈+1.0), but the star actually belongs in the NEAR group (<230 ly). Earth event omitted because of the catalogue conflict."
+  "caveats": "The Gaia DR3 (173 ly) and Hipparcos 2007 (309 ly) parallaxes disagree by about 8σ, and the Gaia solution has RUWE 2.84, probably because the star is a binary; distance_ly_low/high span both (1σ). Gaia DR3 implies M_V≈+1.0, typical of A2 V. v sin i 102 km/s (Royer et al. 2002); Abt & Morrell 1995 give 90 km/s. Earth event omitted because of the conflict."
  },
  {
   "hip": 112917,
   "designation": "15 Lac",
   "proper": null,
-  "identity_check": "15 Lacertae = HD 216397 = HIP 112917 = HR 8699 (Wikipedia cross-ids)",
+  "identity_check": "15 Lacertae = HD 216397 = HIP 112917 = HR 8699; SIMBAD * 15 Lac, Gaia DR3 1934658092817644928",
   "spectral_type": "M0 III",
   "v_mag": 4.95,
-  "parallax_mas": 9.6841,
-  "parallax_err_mas": 0.1425,
-  "parallax_source": "Gaia DR2 (Wikipedia infobox cites DR2; DR3 value not obtained)",
-  "distance_ly": 336.8,
-  "distance_ly_err": 5.0,
+  "parallax_mas": 9.3012,
+  "parallax_err_mas": 0.0998,
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.17)",
+  "distance_ly": 350.7,
+  "distance_ly_err": 3.8,
   "distance_method": "parallax",
   "teff_k": null,
   "radius_rsun": null,
@@ -195,29 +213,30 @@
   "variability": null,
   "planets": null,
   "fun_fact": "15 Lacertae is a cool red giant: a star that has used up the hydrogen in its core and swollen to many times the Sun's size.",
-  "light_left_year": 1690,
-  "earth_event": "The Battle of the Boyne was fought in Ireland (July 1690)",
-  "earth_event_source": "https://www.britannica.com/event/Battle-of-the-Boyne",
+  "light_left_year": 1676,
+  "earth_event": "King Charles II founded the Royal Observatory at Greenwich (1675)",
+  "earth_event_source": "https://www.rmg.co.uk/stories/space-astronomy/history-royal-observatory",
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+112917",
     "https://en.wikipedia.org/wiki/15_Lacertae"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Gaia DR2 rather than DR3 parallax; HYG/Hipparcos gives ~325 ly. Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "Distance basis changed from Gaia DR2 (9.684±0.143 mas, 337 ly) to Gaia DR3 (9.301±0.100 mas, 351 ly), so the Battle of the Boyne (1690) no longer fits. Hipparcos 2007 gives ~325 ly. No v sin i measurement found."
  },
  {
   "hip": 4292,
   "designation": "υ¹ Cas",
   "proper": null,
-  "identity_check": "Upsilon1 Cassiopeiae = HD 5234 = HIP 4292 = HR 253 (Wikipedia cross-ids)",
+  "identity_check": "Upsilon1 Cassiopeiae = HD 5234 = HIP 4292 = HR 253; SIMBAD * ups01 Cas, Gaia DR3 425955069515091456",
   "spectral_type": "K2 III",
   "v_mag": 4.83,
   "parallax_mas": 9.062,
   "parallax_err_mas": 0.107,
-  "parallax_source": "Gaia DR3 (Wikipedia infobox; go-astronomy/AT-HYG v3.2 Gaia DR3 distance 360 ly agrees)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 2.05)",
   "distance_ly": 359.9,
   "distance_ly_err": 4.2,
   "distance_method": "parallax",
@@ -226,7 +245,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 1.1,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -239,25 +258,28 @@
   "earth_event_source": "https://www.britannica.com/event/Great-Fire-of-London",
   "sources": {
    "parallax": [
-    "https://en.wikipedia.org/wiki/Upsilon1_Cassiopeiae",
-    "https://go-astronomy.com/bright-star.php?Star=693"
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+4292",
+    "https://en.wikipedia.org/wiki/Upsilon1_Cassiopeiae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/1999A%26AS..139..433D/abstract"
    ]
   },
   "confirmed_by": {
-   "distance": 2
+   "distance": 1
   },
-  "caveats": "Hipparcos 2007 gave 9.93±0.49 mas (~330 ly). Wikipedia lists a radius of ~21 Rsun from angular diameter, but the primary paper was not identified, so radius is left null. Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "Hipparcos 2007 gave 9.93±0.49 mas (~330 ly). Wikipedia lists a radius of ~21 Rsun from angular diameter, but the primary paper was not identified, so radius is left null. v sin i 1.1±1.0 km/s (De Medeiros & Mayor 1999); the 17 km/s in the Yale catalogue is a 1970 upper limit."
  },
  {
   "hip": 111944,
   "designation": "11 Lac",
   "proper": null,
-  "identity_check": "11 Lacertae = HD 214868 = HIP 111944 = HR 8632 (Wikipedia cross-ids)",
+  "identity_check": "11 Lacertae = HD 214868 = HIP 111944 = HR 8632; SIMBAD * 11 Lac, Gaia DR3 1982252790090609152",
   "spectral_type": "K2.5 III (catalogue K3III)",
   "v_mag": 4.46,
   "parallax_mas": 9.317,
   "parallax_err_mas": 0.105,
-  "parallax_source": "Gaia (release DR2/DR3 not verified; current Wikipedia infobox)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 2.27)",
   "distance_ly": 350.1,
   "distance_ly_err": 3.9,
   "distance_method": "parallax",
@@ -279,24 +301,25 @@
   "earth_event_source": "https://www.britannica.com/biography/Ole-Romer",
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+111944",
     "https://en.wikipedia.org/wiki/11_Lacertae"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Older Hipparcos-based value 9.80±0.26 mas (~333 ly). Wikipedia lists radius ~29.5 Rsun and luminosity ~279 Lsun but the primary source was not checked, so left null. V = 4.46 (Wikipedia) vs 4.50 (HYG). Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "Older Hipparcos-based value 9.80±0.26 mas (~333 ly). Wikipedia lists radius ~29.5 Rsun and luminosity ~279 Lsun but the primary source was not checked, so left null. V = 4.46 (Wikipedia) vs 4.50 (HYG). v sin i left null: the modern values conflict (Massarotti et al. 2008: 4.3 km/s; De Medeiros & Mayor 1999: below 1 km/s), and the 17 km/s in the Yale catalogue is a 1970 upper limit."
  },
  {
   "hip": 11313,
   "designation": "65 And",
   "proper": null,
-  "identity_check": "65 Andromedae = HD 14872 = HIP 11313 = HR 699 (Wikipedia/go-astronomy cross-ids)",
+  "identity_check": "65 Andromedae = HD 14872 = HIP 11313 = HR 699; SIMBAD * 65 And, Gaia DR3 451517958939484928",
   "spectral_type": "K4.5 III",
   "v_mag": 4.73,
   "parallax_mas": 7.6317,
   "parallax_err_mas": 0.1467,
-  "parallax_source": "Gaia DR3 (Wikipedia infobox; go-astronomy/AT-HYG v3.2 Gaia DR3 distance 427 ly agrees)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.66)",
   "distance_ly": 427.4,
   "distance_ly_err": 8.2,
   "distance_method": "parallax",
@@ -318,14 +341,14 @@
   "earth_event_source": "https://www.britannica.com/biography/William-Gilbert",
   "sources": {
    "parallax": [
-    "https://en.wikipedia.org/wiki/65_Andromedae",
-    "https://go-astronomy.com/bright-star.php?Star=62"
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+11313",
+    "https://en.wikipedia.org/wiki/65_Andromedae"
    ]
   },
   "confirmed_by": {
-   "distance": 2
+   "distance": 1
   },
-  "caveats": "Gaia DR2 gave ~7.46 mas (440 ly); Hipparcos-era 8.83±0.26 mas (370 ly, the HYG value). Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "Gaia DR2 gave ~7.46 mas (440 ly); Hipparcos 2007 8.83±0.26 mas (370 ly, the HYG value). No modern v sin i: the only values are from 1970, and the 17 km/s in the Yale catalogue is an upper limit."
  },
  {
   "hip": 2505,
@@ -345,7 +368,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 220,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -358,7 +381,11 @@
   "earth_event_source": null,
   "sources": {
    "parallax": [
+    "https://ui.adsabs.harvard.edu/abs/2007A%26A...474..653V/abstract",
     "https://en.wikipedia.org/wiki/Lambda_Cassiopeiae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ],
    "orbit": [
     "https://en.wikipedia.org/wiki/Lambda_Cassiopeiae"
@@ -367,18 +394,18 @@
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Gaia DR3 not checked (close binary may degrade it). Distance error is 5%, so earth event omitted. Wikipedia lists v sin i = 253 km/s (rapid rotation, 'n' in spectral type) but the primary source was not checked, so vsini left null."
+  "caveats": "No Gaia DR3 parallax is listed in SIMBAD (close binary). Distance error is 5%, so earth event omitted. v sin i 220±24 km/s (Abt et al. 2002); Wikipedia lists 253 km/s."
  },
  {
   "hip": 9640,
   "designation": "γ¹ And",
   "proper": "Almach",
-  "identity_check": "Gamma1 Andromedae (Almach) = HD 12533 = HIP 9640 = HR 603 (Wikipedia; Hipparcos parallax matches HYG 393 ly)",
+  "identity_check": "Gamma1 Andromedae (Almach) = HD 12533 = HIP 9640 = HR 603; SIMBAD * gam01 And; IAU name Almach (2016-07-20)",
   "spectral_type": "K3- IIb (also given as K2+ IIb)",
   "v_mag": 2.26,
   "parallax_mas": 8.3,
   "parallax_err_mas": 1.04,
-  "parallax_source": "Hipparcos 2007 (van Leeuwen); star too bright for Gaia",
+  "parallax_source": "Hipparcos 2007 (van Leeuwen). Gaia DR3 has no parallax for γ¹ And, and the DR3 parallax of its companion γ² And (12.07±0.96 mas) has RUWE 6.6",
   "distance_ly": 393.0,
   "distance_ly_err": 49.2,
   "distance_method": "parallax",
@@ -387,7 +414,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 3.0,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -400,29 +427,32 @@
   "earth_event_source": null,
   "sources": {
    "parallax": [
-    "https://en.wikipedia.org/wiki/Gamma_Andromedae",
-    "https://go-astronomy.com/bright-star.php?Star=53"
+    "https://ui.adsabs.harvard.edu/abs/2007A%26A...474..653V/abstract",
+    "https://en.wikipedia.org/wiki/Gamma_Andromedae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/1986ApJ...310..277G/abstract"
    ],
    "multiplicity": [
-    "https://earthsky.org/brightest-stars/almach-andromedas-colorful-double-star/",
-    "https://en.wikipedia.org/wiki/Gamma_Andromedae"
+    "https://en.wikipedia.org/wiki/Gamma_Andromedae",
+    "https://earthsky.org/brightest-stars/almach-andromedas-colorful-double-star/"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Parallax uncertainty 12.5% (distance ~345–450 ly), so earth event omitted. V = 2.26 for γ1 alone (HYG 2.1 is combined). Published radius (80–98 Rsun), mass (14.5–23.7 Msun) and luminosity (2,000–3,000 Lsun) disagree, so left null."
+  "caveats": "Parallax uncertainty 12.5% (distance ~345–450 ly), so earth event omitted. The often-quoted ~350 ly comes from the Hipparcos 1997 parallax (9.19±0.73 mas, 355 ly); the 2007 reduction gives 8.30±1.04 mas (393 ly). V = 2.26 for γ1 alone (HYG 2.1 is combined). v sin i 3.0±0.5 km/s (Gray & Toner 1986); the 17 km/s in the Yale catalogue is a 1970 upper limit. Published radius (80–98 Rsun), mass (14.5–23.7 Msun) and luminosity (2,000–3,000 Lsun) disagree, so left null."
  },
  {
   "hip": 3801,
   "designation": "ν Cas",
   "proper": null,
-  "identity_check": "Nu Cassiopeiae = HD 4636 = HIP 3801 = HR 223 (Wikipedia/go-astronomy cross-ids)",
+  "identity_check": "Nu Cassiopeiae = HD 4636 = HIP 3801 = HR 223; SIMBAD * nu. Cas, Gaia DR3 415024618257029888",
   "spectral_type": "B9 III (Cowley et al. 1969); B8 V (Palmer et al. 1968)",
   "v_mag": 4.9,
   "parallax_mas": 9.1537,
   "parallax_err_mas": 0.2122,
-  "parallax_source": "Gaia DR3 (Wikipedia infobox; go-astronomy/AT-HYG v3.2 Gaia DR3 distance 356 ly, parallax/error 43, agrees)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 2.06)",
   "distance_ly": 356.3,
   "distance_ly_err": 8.3,
   "distance_method": "parallax",
@@ -431,77 +461,86 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 95,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
   "multiplicity": null,
   "variability": null,
   "planets": null,
-  "fun_fact": "Nu Cassiopeiae is a hot blue-white star, several times as massive as the Sun.",
+  "fun_fact": "Nu Cassiopeiae is a hot blue-white giant star.",
   "light_left_year": 1671,
   "earth_event": "Giovanni Cassini discovered Saturn's moon Iapetus (October 1671)",
   "earth_event_source": "https://science.nasa.gov/saturn/moons/iapetus/",
   "sources": {
    "parallax": [
-    "https://en.wikipedia.org/wiki/Nu_Cassiopeiae",
-    "https://go-astronomy.com/bright-star.php?Star=692"
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+3801",
+    "https://en.wikipedia.org/wiki/Nu_Cassiopeiae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract",
+    "https://ui.adsabs.harvard.edu/abs/2017A%26A...597A..22S/abstract"
    ]
   },
   "confirmed_by": {
-   "distance": 2
+   "distance": 1,
+   "vsini": 2
   },
-  "caveats": "Hipparcos 2007 gave 7.92±0.32 mas (~410 ly, the HYG value), a 3σ disagreement with Gaia DR3. 'Several times as massive' in fun_fact is generic for a late-B star; no mass value sourced."
+  "caveats": "Hipparcos 2007 gave 7.92±0.32 mas (~410 ly, the HYG value), a 3σ disagreement with Gaia DR3. v sin i 95±16 km/s (Abt et al. 2002), confirmed by Simón-Díaz et al. 2017 (98 km/s); Huang et al. 2010 give 134±17 km/s. The 210 km/s in the Yale catalogue is a 1970 value."
  },
  {
   "hip": 8886,
   "designation": "ε Cas",
   "proper": "Segin",
-  "identity_check": "Epsilon Cassiopeiae (Segin) = HD 11415 = HIP 8886 = HR 542 (Wikipedia cross-ids)",
-  "spectral_type": "B3 V (also classified B3 III)",
+  "identity_check": "Epsilon Cassiopeiae (Segin) = HD 11415 = HIP 8886 = HR 542; SIMBAD * eps Cas, Gaia DR3 511974502720839040; IAU name Segin (2017-09-05)",
+  "spectral_type": "B3 Vp sh (Lesh 1968; B3 V in Slettebak 1982; older classifications, including the 1943 MK atlas, give B3 III)",
   "v_mag": 3.35,
   "parallax_mas": 7.0037,
-  "parallax_err_mas": 0.1599,
-  "parallax_source": "Gaia DR3 (Wikipedia infobox cites Gaia DR3)",
+  "parallax_err_mas": 0.2487,
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 2.47). The error 0.1599 mas in the Wikipedia infobox does not match the archive",
   "distance_ly": 465.7,
-  "distance_ly_err": 10.6,
+  "distance_ly_err": 16.5,
   "distance_method": "parallax",
   "teff_k": null,
   "radius_rsun": null,
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 30,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
   "multiplicity": null,
   "variability": "Possible weak periodic variability seen by Hipparcos",
   "planets": null,
-  "fun_fact": "Segin marks the eastern end of the 'W' of Cassiopeia; it is a hot blue star burning thousands of times brighter than the Sun.",
+  "fun_fact": "Segin marks the eastern end of the 'W' of Cassiopeia; it is a hot blue-white star burning thousands of times brighter than the Sun.",
   "light_left_year": 1561,
   "earth_event": "St Basil's Cathedral on Moscow's Red Square was completed (1561)",
   "earth_event_source": "https://www.britannica.com/topic/Saint-Basils-Cathedral",
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+8886",
     "https://en.wikipedia.org/wiki/Epsilon_Cassiopeiae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Hipparcos 2007 gave 7.92±0.43 mas (~412 ly, the HYG value). Wikipedia lists mass ~9 Msun, radius ~6.1 Rsun and v sin i ~30 km/s without a checked primary source, so left null. No magnetic-field detection found. 'Thousands of times brighter' is generic for a B3 star at this distance (not a sourced luminosity)."
+  "caveats": "Hipparcos 2007 gave 7.92±0.43 mas (~412 ly, the HYG value), 1.8σ from Gaia DR3. Luminosity class is disputed: the MK atlas (1943) and other classifications of the 1950s give B3 III, Lesh 1968 and Slettebak 1982 give B3 V; the absolute magnitude (M_V≈−2.4 at the Gaia distance) lies between the two. Wikipedia lists mass ~9 Msun and radius ~6.1 Rsun without a checked primary source, so left null. v sin i 30±9 km/s (Abt et al. 2002); Huang et al. 2010 give 32±15 km/s. 'Thousands of times brighter' is generic for a B3 star at this distance (not a sourced luminosity)."
  },
  {
   "hip": 116631,
   "designation": "ι And",
-  "proper": null,
-  "identity_check": "Iota Andromedae = HD 222173 = HIP 116631 = HR 8965 (Wikipedia cross-ids)",
+  "proper": "Rasalnaqa",
+  "identity_check": "Iota Andromedae = HD 222173 = HIP 116631 = HR 8965; SIMBAD * iot And, Gaia DR3 1925644949328127488; IAU name Rasalnaqa (2025-05-08)",
   "spectral_type": "B8 V",
   "v_mag": 4.29,
   "parallax_mas": 6.4313,
   "parallax_err_mas": 0.1375,
-  "parallax_source": "Gaia (release not verified; current Wikipedia infobox)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.03)",
   "distance_ly": 507.1,
   "distance_ly_err": 10.8,
   "distance_method": "parallax",
@@ -510,37 +549,45 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 70,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
   "multiplicity": null,
   "variability": null,
   "planets": null,
-  "fun_fact": "Iota Andromedae is a blue-white main-sequence star, hotter and more massive than the Sun.",
+  "fun_fact": "Its IAU name, Rasalnaqa, means 'the head of the she-camel', from an old Arabian star figure in this part of the sky. It is a blue-white main-sequence star, hotter and more massive than the Sun.",
   "light_left_year": 1520,
   "earth_event": "Ferdinand Magellan's fleet found and sailed through the strait at the tip of South America now named after him (1520)",
   "earth_event_source": "https://www.britannica.com/biography/Ferdinand-Magellan",
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+116631",
     "https://en.wikipedia.org/wiki/Iota_Andromedae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
+   ],
+   "name": [
+    "https://iau.org/IAU/News/Ann2026/New-Star-Names-2026.aspx",
+    "https://exopla.net/star-names/modern-iau-star-names/"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Older revision gives 6.53±0.16 mas (~500 ly, consistent). Wikipedia lists v sin i ~70 km/s, primary source not checked, so left null. Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "Older revision gives 6.53±0.16 mas (~500 ly, consistent). v sin i 70±16 km/s (Abt et al. 2002); other modern values are 60–67 km/s."
  },
  {
   "hip": 10340,
   "designation": "60 And",
   "proper": null,
-  "identity_check": "60 Andromedae = HD 13520 = HIP 10340 = HR 643 = WDS 02132+4414 A (Wikipedia, ULB Multiple Star Catalogue)",
+  "identity_check": "60 Andromedae = HD 13520 = HIP 10340 = HR 643 = WDS 02132+4414 A; SIMBAD * b And, Gaia DR3 351761949008224512",
   "spectral_type": "K3.5 III Ba0.4 (catalogue K4III)",
   "v_mag": 4.84,
   "parallax_mas": 5.2634,
   "parallax_err_mas": 0.2576,
-  "parallax_source": "Gaia (release not verified; current Wikipedia infobox; MSC lists 5.26 mas)",
+  "parallax_source": "Gaia DR2 (2018). Gaia DR3 has no parallax for this star (two-parameter solution only); Hipparcos 2007 gives 6.15±0.63 mas (530 ly)",
   "distance_ly": 619.7,
   "distance_ly_err": 30.3,
   "distance_method": "parallax",
@@ -562,21 +609,22 @@
   "earth_event_source": null,
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+10340",
     "https://en.wikipedia.org/wiki/60_Andromedae",
     "https://astro.ulb.ac.be/msc/system/02132+4414/"
    ]
   },
   "confirmed_by": {
-   "distance": 2
+   "distance": 1
   },
-  "caveats": "Hipparcos gave 6.15±0.63 mas (~530 ly). Distance error ~30 ly (4.9%), so earth event omitted. The fun-fact explanation of barium stars (mass transfer from a former AGB companion) is the standard interpretation, not something measured for this star. Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "The adopted parallax is Gaia DR2, which Gaia DR3 did not confirm (DR3 gives no parallax), and Hipparcos 2007 gives 6.15±0.63 mas (~530 ly); the true uncertainty is larger than the DR2 ±30 ly. Earth event omitted. No v sin i measurement exists; the 17 km/s in the Yale catalogue is a 1970 upper limit. The fun-fact explanation of barium stars (mass transfer from a former AGB companion) is the standard interpretation, not something measured for this star."
  },
  {
   "hip": 4427,
   "designation": "γ Cas",
-  "proper": "Cih (traditional; also Tsih)",
-  "identity_check": "Gamma Cassiopeiae = HD 5394 = HIP 4427 = HR 264 (Wikipedia; Hipparcos parallax matches HYG 549.1 ly)",
-  "spectral_type": "B0 IV:e var (HYG/catalogue; Be star)",
+  "proper": "Tiansi",
+  "identity_check": "Gamma Cassiopeiae = HD 5394 = HIP 4427 = HR 264; SIMBAD * gam Cas; IAU name Tiansi (2025-11-13)",
+  "spectral_type": "B0.5 IVpe (Be star)",
   "v_mag": 2.15,
   "parallax_mas": 5.94,
   "parallax_err_mas": 0.12,
@@ -621,6 +669,10 @@
    ],
    "xray": [
     "https://arxiv.org/abs/1512.06446"
+   ],
+   "name": [
+    "https://iau.org/IAU/News/Ann2026/New-Star-Names-2026.aspx",
+    "https://exopla.net/star-names/modern-iau-star-names/"
    ]
   },
   "confirmed_by": {
@@ -629,18 +681,18 @@
    "rotation": 1,
    "oblateness": 2
   },
-  "caveats": "Radius 10.9 Rsun is the EQUATORIAL radius from VERITAS intensity interferometry (equatorial angular diameter 0.604 +0.041/−0.034 mas, axis ratio 1.28±0.04, ~98% of breakup), computed by the authors with the Hipparcos distance. v sin i is model-dependent: 389±20 km/s (adopted in the VERITAS paper), 420–425 km/s (Chauville et al. 2001), other values up to ~470 km/s exist. The 1.2158-d period is NOT certainly rotational. Mass estimates (13–15 Msun) are from Wikipedia only, left null. Proper-name status with the IAU not checked; Cih/Tsih are traditional names."
+  "caveats": "Radius 10.9 Rsun is the EQUATORIAL radius from VERITAS intensity interferometry (equatorial angular diameter 0.604 +0.041/−0.034 mas, axis ratio 1.28±0.04, ~98% of breakup), computed by the authors with the Hipparcos distance. v sin i is model-dependent: 389±20 km/s (adopted in the VERITAS paper), 420–425 km/s (Chauville et al. 2001), other values up to ~470 km/s exist. The 1.2158-d period is NOT certainly rotational. Mass estimates (13–15 Msun) are from Wikipedia only, left null. IAU name Tiansi (WGSN, 2025-11-13); WGSN notes that the name Cih (Tsih) was misapplied to this star."
  },
  {
   "hip": 115022,
   "designation": "8 And",
   "proper": null,
-  "identity_check": "8 Andromedae = HD 219734 = HIP 115022 = HR 8860 (Wikipedia/go-astronomy cross-ids)",
+  "identity_check": "8 Andromedae = HD 219734 = HIP 115022 = HR 8860; SIMBAD * 8 And, Gaia DR3 1942705624581332224",
   "spectral_type": "M2.5 III Ba0.5",
   "v_mag": 4.82,
   "parallax_mas": 5.6963,
   "parallax_err_mas": 0.103,
-  "parallax_source": "Gaia DR3 (Wikipedia infobox; go-astronomy/AT-HYG v3.2 DR3 573 ly and in-the-sky.org Gaia EDR3 175.6 pc agree)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.09)",
   "distance_ly": 572.6,
   "distance_ly_err": 10.4,
   "distance_method": "parallax",
@@ -662,15 +714,14 @@
   "earth_event_source": "https://www.britannica.com/event/Fall-of-Constantinople-1453",
   "sources": {
    "parallax": [
-    "https://en.wikipedia.org/wiki/8_Andromedae",
-    "https://go-astronomy.com/bright-star.php?Star=8",
-    "https://in-the-sky.org/data/object.php?id=TYC3644-2208-1"
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+115022",
+    "https://en.wikipedia.org/wiki/8_Andromedae"
    ]
   },
   "confirmed_by": {
-   "distance": 2
+   "distance": 1
   },
-  "caveats": "Variability and triple status from Wikipedia only. Older DR2-based value ~6.1 mas (540 ly)."
+  "caveats": "Variability and triple status from Wikipedia only. Older DR2-based value ~6.1 mas (540 ly). No v sin i measurement found."
  },
  {
   "hip": 2920,
@@ -718,18 +769,18 @@
    "distance": 1,
    "rotation": 2
   },
-  "caveats": "First magnetic field detected in an SPB star (Neiner et al. 2003). Wikipedia versions give mass 8.3–9.0 Msun, radius 5.9–6.1 Rsun, luminosity 5,500–7,200 Lsun; not checked against the primary paper, left null. IAU name Fulu approved 30 June 2017."
+  "caveats": "First magnetic field detected in an SPB star (Neiner et al. 2003). Wikipedia versions give mass 8.3–9.0 Msun, radius 5.9–6.1 Rsun, luminosity 5,500–7,200 Lsun; not checked against the primary paper, left null. IAU name Fulu approved 30 June 2017. Gaia DR3 gives 6.666±0.300 mas (~489 ly) but with RUWE 2.96 and 3.4σ from Hipparcos 2007; the card shows both through the AT-HYG check."
  },
  {
   "hip": 2912,
   "designation": "π And",
   "proper": null,
-  "identity_check": "Pi Andromedae = HD 3369 = HIP 2912 = HR 154 = WDS 00369+3343 (Wikipedia, ULB MSC)",
+  "identity_check": "Pi Andromedae = HD 3369 = HIP 2912 = HR 154 = WDS 00369+3343; SIMBAD * pi. And, Gaia DR3 364936228611467520",
   "spectral_type": "B5 V",
   "v_mag": 4.34,
   "parallax_mas": 5.6563,
   "parallax_err_mas": 0.1474,
-  "parallax_source": "Gaia (release not verified; current Wikipedia infobox)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.02)",
   "distance_ly": 576.6,
   "distance_ly_err": 15.0,
   "distance_method": "parallax",
@@ -738,7 +789,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 25,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -751,7 +802,11 @@
   "earth_event_source": "https://www.britannica.com/topic/University-of-Glasgow",
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+2912",
     "https://en.wikipedia.org/wiki/Pi_Andromedae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ],
    "orbit": [
     "https://en.wikipedia.org/wiki/Pi_Andromedae",
@@ -761,18 +816,18 @@
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Hipparcos 2007 gave 5.45±0.31 mas (~600 ly, the HYG value). Physical properties not sourced. Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "Hipparcos 2007 gave 5.45±0.31 mas (~600 ly, the HYG value). Physical properties not sourced. v sin i 25±9 km/s (Abt et al. 2002)."
  },
  {
   "hip": 3881,
   "designation": "ν And",
   "proper": null,
-  "identity_check": "Nu Andromedae = HD 4727 = HIP 3881 = HR 226 (Wikipedia cross-ids)",
+  "identity_check": "Nu Andromedae = HD 4727 = HIP 3881 = HR 226; SIMBAD * nu. And, Gaia DR3 375010813139050368",
   "spectral_type": "B5 V (also B4/5 V + F8 V)",
   "v_mag": 4.53,
   "parallax_mas": 5.7868,
   "parallax_err_mas": 0.1857,
-  "parallax_source": "Gaia (release not verified; current Wikipedia infobox)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.14)",
   "distance_ly": 563.6,
   "distance_ly_err": 18.1,
   "distance_method": "parallax",
@@ -781,7 +836,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 20,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -794,7 +849,11 @@
   "earth_event_source": "https://www.britannica.com/biography/Ivan-III",
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+3881",
     "https://en.wikipedia.org/wiki/Nu_Andromedae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ],
    "orbit": [
     "https://en.wikipedia.org/wiki/Nu_Andromedae"
@@ -803,40 +862,47 @@
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Hipparcos 2007 gave 5.28±0.15 mas (~618 ly, the HYG value), ~2σ from Gaia. Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "Hipparcos 2007 gave 5.28±0.15 mas (~618 ly, the HYG value), ~2σ from Gaia. v sin i 20±9 km/s (Abt et al. 2002); the 80 km/s in the Yale catalogue is a 1970 value."
  },
  {
   "hip": 115990,
   "designation": "AR Cas (HR 8926)",
   "proper": null,
   "identity_check": "HR 8926 = HD 221253 = HIP 115990 = AR Cassiopeiae = BD+57 2748 = WDS 23300+5833 (Wikipedia, ULB MSC; position RA 352.508 Dec +58.549 matches AR Cas)",
-  "spectral_type": "B3 IV (catalogue); B-type + A-type dwarfs per Wikipedia",
+  "spectral_type": "B4 V + A6 V (Holmgren et al. 1999; the primary is B3 V in older classifications)",
   "v_mag": 4.89,
-  "parallax_mas": 4.7329,
-  "parallax_err_mas": 0.0236,
-  "parallax_source": "Gaia DR3 component Aa (as quoted in Wikipedia infobox; release not independently verified)",
-  "distance_ly": 689.1,
-  "distance_ly_err": 3.4,
+  "parallax_mas": 4.8857,
+  "parallax_err_mas": 0.1116,
+  "parallax_source": "Gaia DR3 for AR Cas itself (checked in the Gaia archive; RUWE 1.00). Its wide companions C, F and G give 4.73–4.75 mas (~686 ly), 1.3σ away",
+  "distance_ly": 667.6,
+  "distance_ly_err": 15.2,
   "distance_method": "parallax",
   "teff_k": null,
   "radius_rsun": null,
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 140,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
   "multiplicity": "One of only two known seven-star systems (with Nu Scorpii): the inner Algol-type eclipsing binary (6.07 d) has a companion 0.8″ away, plus more distant common-proper-motion companions",
   "variability": "Algol-type eclipsing binary, period ~6.07 days",
   "planets": null,
-  "fun_fact": "AR Cassiopeiae is one of only two star systems known to contain seven stars; at its heart two stars eclipse each other every six days.",
-  "light_left_year": 1338,
-  "earth_event": "The Hundred Years' War between England and France began (1337)",
-  "earth_event_source": "https://www.britannica.com/event/Hundred-Years-War",
+  "fun_fact": "AR Cassiopeiae is thought to be a system of seven stars; at its heart two stars eclipse each other every six days.",
+  "light_left_year": 1359,
+  "earth_event": null,
+  "earth_event_source": null,
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+115990",
     "https://en.wikipedia.org/wiki/AR_Cassiopeiae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
+   ],
+   "spectral_type": [
+    "https://ui.adsabs.harvard.edu/abs/1999A%26A...345..855H/abstract"
    ],
    "multiplicity": [
     "https://en.wikipedia.org/wiki/AR_Cassiopeiae",
@@ -848,18 +914,18 @@
    "distance": 1,
    "multiplicity": 2
   },
-  "caveats": "Hipparcos 2007 system parallax 5.25±0.52 mas (~621 ly, the HYG value). Spectral type of primary not verified (B3IV in HYG; Wikipedia says B-type main sequence). Septuple status is 'thought to be'."
+  "caveats": "Distance basis changed from the Gaia DR3 parallax of component C (4.7329±0.0236 mas, 689 ly) to AR Cas's own Gaia DR3 parallax (668 ly), so the Hundred Years' War (1337) no longer fits; the distance error (±15 ly) is too large for an earth event. Hipparcos 2007 system parallax 5.25±0.52 mas (~621 ly, the HYG value). v sin i 140±16 km/s (Abt et al. 2002); Holmgren et al. 1999 give 129 km/s for the primary. Septuple status is 'thought to be'."
  },
  {
   "hip": 113726,
   "designation": "ο And",
-  "proper": null,
-  "identity_check": "Omicron Andromedae = 1 And = HD 217675 = HIP 113726 = HR 8762 (Wikipedia; Hipparcos 2007 parallax matches HYG 686.7 ly)",
+  "proper": "Alfarasalkamil",
+  "identity_check": "Omicron Andromedae = 1 And = HD 217675 = HIP 113726 = HR 8762; SIMBAD * omi And, Gaia DR3 1931192500887330688; IAU name Alfarasalkamil (2025-05-08)",
   "spectral_type": "B6pv SB (catalogue); Be/shell star",
   "v_mag": 3.62,
   "parallax_mas": 4.75,
   "parallax_err_mas": 0.53,
-  "parallax_source": "Hipparcos 2007 (van Leeuwen)",
+  "parallax_source": "Hipparcos 2007 (van Leeuwen). Gaia DR3 gives 9.31±0.58 mas but with RUWE 10.6 (not used)",
   "distance_ly": 686.6,
   "distance_ly_err": 76.6,
   "distance_method": "parallax",
@@ -868,40 +934,48 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 200,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
   "multiplicity": "Reported quadruple: two close pairs in a wider orbit (Hartkopf et al. 1988 'Omicron Andromedae is quadruple'), though the binarity of the primary is in doubt",
   "variability": "Be/shell star with pulsation (γ Cas-type variable)",
   "planets": null,
-  "fun_fact": "Omicron Andromedae is a 'shell star': a fast-spinning hot star that has thrown off a disk of gas which we see edge-on.",
+  "fun_fact": "Omicron Andromedae is a 'shell star': a fast-spinning hot star that has thrown off a disk of gas which we see edge-on. Its IAU name, Alfarasalkamil, is Arabic for 'the complete horse'.",
   "light_left_year": 1340,
   "earth_event": null,
   "earth_event_source": null,
   "sources": {
    "parallax": [
+    "https://ui.adsabs.harvard.edu/abs/2007A%26A...474..653V/abstract",
     "https://en.wikipedia.org/wiki/Omicron_Andromedae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ],
    "multiplicity": [
     "https://articles.adsabs.harvard.edu/pdf/1988PASP..100..243H"
+   ],
+   "name": [
+    "https://iau.org/IAU/News/Ann2026/New-Star-Names-2026.aspx",
+    "https://exopla.net/star-names/modern-iau-star-names/"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Parallax error 11% (distance ~620–770 ly), so earth event omitted. An older value 9.21±0.83 mas (~350 ly) appears in old Wikipedia revisions (likely Hipparcos 1997). Gaia DR3 not checked."
+  "caveats": "Parallax error 11% (distance ~620–770 ly), so earth event omitted. Gaia DR3 (9.31±0.58 mas, ~350 ly) has RUWE 10.6, probably because of the close companions, so it is not used. v sin i 200±24 km/s (Abt et al. 2002); Stoeckley et al. give 212–214 km/s. The 330 km/s in the Yale catalogue is a 1970 value."
  },
  {
   "hip": 9009,
   "designation": "ω Cas",
   "proper": null,
-  "identity_check": "Omega Cassiopeiae = HD 11529 = HIP 9009 = HR 548 (Wikipedia cross-ids)",
+  "identity_check": "Omega Cassiopeiae = HD 11529 = HIP 9009 = HR 548; SIMBAD * ome Cas, Gaia DR3 521376186122882304",
   "spectral_type": "B8 III (one Wikipedia version gives B5 III)",
   "v_mag": 4.97,
   "parallax_mas": 4.4802,
   "parallax_err_mas": 0.0912,
-  "parallax_source": "Gaia DR3 (current Wikipedia infobox, described as Gaia DR3)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.10)",
   "distance_ly": 728.0,
   "distance_ly_err": 14.8,
   "distance_method": "parallax",
@@ -910,7 +984,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 30,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -923,13 +997,17 @@
   "earth_event_source": "https://www.britannica.com/biography/Marco-Polo",
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+9009",
     "https://en.wikipedia.org/wiki/Omega_Cassiopeiae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Older value 4.65±0.24 mas (~700 ly), consistent. Parallax read from the current Wikipedia infobox via web search (SIMBAD, VizieR and Wikipedia pages could not be fetched directly in this session); not checked against the Gaia archive itself."
+  "caveats": "Older value 4.65±0.24 mas (~700 ly), consistent. v sin i 30±9 km/s (Abt et al. 2002); Huang et al. 2010 give 33±15 km/s."
  },
  {
   "hip": 3504,
@@ -949,7 +1027,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": 220,
+  "vsini_kms": 155,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -965,7 +1043,7 @@
     "https://en.wikipedia.org/wiki/Omicron_Cassiopeiae"
    ],
    "vsini": [
-    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1BF25ECCFB4BE425958463BC85182BFD/S025292110001099Xa.pdf/the-be-star-omicron-cassiopeiae.pdf"
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ],
    "orbit": [
     "https://en.wikipedia.org/wiki/Omicron_Cassiopeiae",
@@ -975,18 +1053,18 @@
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Distance uncertain: Gaia DR3 reportedly gives 0.51 mas (~6,400 ly), clearly inconsistent and probably corrupted by binarity; Wikipedia quotes 4.70±0.43 mas (release unknown). Hipparcos error not obtained, so earth event omitted."
+  "caveats": "Distance uncertain: Gaia DR3 reportedly gives 0.51 mas (~6,400 ly), clearly inconsistent and probably corrupted by binarity; Wikipedia quotes 4.70±0.43 mas (release unknown). Hipparcos error not obtained, so earth event omitted. v sin i 155±24 km/s (Abt et al. 2002); later values are 167–195 km/s, and the older 220 km/s matches the 1982 measurements (Slettebak 1982; Wolff et al. 1982)."
  },
  {
   "hip": 7818,
   "designation": "τ And",
   "proper": null,
-  "identity_check": "Tau Andromedae = 53 And = HD 10205 = HIP 7818 = HR 477 (Wikipedia/go-astronomy cross-ids)",
+  "identity_check": "Tau Andromedae = 53 And = HD 10205 = HIP 7818 = HR 477; SIMBAD * tau And, Gaia DR3 347218835681961344",
   "spectral_type": "B5 III (Wikipedia) / B8 III (catalogue)",
   "v_mag": 4.96,
   "parallax_mas": 4.7804,
   "parallax_err_mas": 0.1304,
-  "parallax_source": "Gaia DR3 (Wikipedia infobox; go-astronomy/AT-HYG v3.2 Gaia DR3 682 ly agrees)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.41)",
   "distance_ly": 682.3,
   "distance_ly_err": 18.6,
   "distance_method": "parallax",
@@ -995,7 +1073,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 80,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -1008,14 +1086,17 @@
   "earth_event_source": "https://www.britannica.com/event/Battle-of-Crecy",
   "sources": {
    "parallax": [
-    "https://en.wikipedia.org/wiki/Tau_Andromedae",
-    "https://go-astronomy.com/bright-star.php?Star=50"
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+7818",
+    "https://en.wikipedia.org/wiki/Tau_Andromedae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ]
   },
   "confirmed_by": {
    "distance": 2
   },
-  "caveats": "Hipparcos 2007 gave 4.58±0.25 mas (~712 ly, the HYG value), consistent."
+  "caveats": "Hipparcos 2007 gave 4.58±0.25 mas (~712 ly, the HYG value), consistent. v sin i 80±16 km/s (Abt et al. 2002); Huang et al. 2010 give 74±13 km/s."
  },
  {
   "hip": 5434,
@@ -1035,7 +1116,7 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 75,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -1048,22 +1129,29 @@
   "earth_event_source": null,
   "sources": {
    "parallax": [
+    "https://ui.adsabs.harvard.edu/abs/2007A%26A...474..653V/abstract",
     "https://en.wikipedia.org/wiki/Phi_Andromedae"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ],
    "orbit": [
     "https://en.wikipedia.org/wiki/Phi_Andromedae"
+   ],
+   "name": [
+    "https://iau.org/IAU/News/Ann2026/New-Star-Names-2026.aspx"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Parallax error 13% (distance ~630–830 ly), so earth event omitted. Gaia DR3 not checked. The IAU name 'Junnanmen' (Aug 2025) comes from the web search summary of Wikipedia and should be checked against the IAU WGSN list before publishing."
+  "caveats": "Parallax error 13% (distance ~630–830 ly), so earth event omitted. No Gaia DR3 parallax is listed in SIMBAD. IAU name Junnanmen confirmed on the IAU list (adopted 2025-08-25). v sin i 75±16 km/s (Abt et al. 2002)."
  },
  {
   "hip": 8068,
   "designation": "φ Per",
-  "proper": null,
-  "identity_check": "Phi Persei = HD 10516 = HIP 8068 = HR 496 (Mourard et al. 2015; HYG cross-ids)",
+  "proper": "Dajiangjunbei",
+  "identity_check": "Phi Persei = HD 10516 = HIP 8068 = HR 496 (Mourard et al. 2015; SIMBAD * phi Per); IAU name Dajiangjunbei (2025-08-25)",
   "spectral_type": "B2 Vpe (catalogue) + sdO companion",
   "v_mag": 4.01,
   "parallax_mas": null,
@@ -1077,7 +1165,7 @@
   "radius_err": null,
   "mass_msun": 9.6,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 410,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -1093,38 +1181,45 @@
     "https://www.aanda.org/articles/aa/abs/2015/05/aa25141-14/aa25141-14.html",
     "https://arxiv.org/abs/1503.03423"
    ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
+   ],
    "mass": [
     "https://arxiv.org/abs/1503.03423"
    ],
    "orbit": [
     "https://arxiv.org/abs/1503.03423"
+   ],
+   "name": [
+    "https://iau.org/IAU/News/Ann2026/New-Star-Names-2026.aspx",
+    "https://exopla.net/star-names/modern-iau-star-names/"
    ]
   },
   "confirmed_by": {
    "distance": 1,
    "mass": 1
   },
-  "caveats": "Distance 186±3 pc (Mourard et al. 2015), converted to ly; a 2018 study (arXiv:1803.02379) uses 183±3 pc, and Hipparcos gives 220±10 pc (~718 ly, the HYG value), so the choice matters. Mourard et al. place it in/near the α Persei cluster. mass_msun refers to the Be primary. Light-left year computed from the orbital distance."
+  "caveats": "Distance 186±3 pc (Mourard et al. 2015), converted to ly; a 2018 study (arXiv:1803.02379) uses 183±3 pc, and Hipparcos gives 220±10 pc (~718 ly, the HYG value), so the choice matters. Mourard et al. place it in/near the α Persei cluster. mass_msun refers to the Be primary. Light-left year computed from the orbital distance. Gaia DR3 gives 5.405±0.197 mas (185 pc, RUWE 1.80), in agreement. v sin i 410±24 km/s (Abt et al. 2002)."
  },
  {
   "hip": 9505,
   "designation": "4 Per",
   "proper": null,
-  "identity_check": "4 Persei = HD 12303 = HIP 9505 = HR 590 (Wikipedia cross-ids)",
+  "identity_check": "4 Persei = HD 12303 = HIP 9505 = HR 590; SIMBAD * g Per, Gaia DR3 456370069393151360",
   "spectral_type": "B8 III",
   "v_mag": 4.99,
-  "parallax_mas": 4.2743,
-  "parallax_err_mas": 0.1856,
-  "parallax_source": "Gaia DR2 (Swedish Wikipedia cites DR2; DR3 not obtained)",
-  "distance_ly": 763.1,
-  "distance_ly_err": 33.1,
+  "parallax_mas": 4.0763,
+  "parallax_err_mas": 0.1236,
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.30)",
+  "distance_ly": 800.1,
+  "distance_ly_err": 24.3,
   "distance_method": "parallax",
   "teff_k": null,
   "radius_rsun": null,
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 60,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
@@ -1132,32 +1227,35 @@
   "variability": null,
   "planets": null,
   "fun_fact": "4 Persei is a blue-white giant star that has finished burning hydrogen in its core.",
-  "light_left_year": 1264,
+  "light_left_year": 1227,
   "earth_event": null,
   "earth_event_source": null,
   "sources": {
    "parallax": [
-    "https://en.wikipedia.org/wiki/4_Persei",
-    "https://sv.wikipedia.org/wiki/4_Persei"
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+9505",
+    "https://en.wikipedia.org/wiki/4_Persei"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002ApJ...573..359A/abstract"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "Gaia DR2 value; distance error ~33 ly, so earth event omitted. HYG/Hipparcos gives 728 ly."
+  "caveats": "Distance basis changed from Gaia DR2 (4.274±0.186 mas, 763 ly) to Gaia DR3 (4.076±0.124 mas, 800 ly). Distance error ~24 ly, so earth event omitted. HYG/Hipparcos gives 728 ly. v sin i 60±16 km/s (Abt et al. 2002); Simón-Díaz et al. 2017 give 74 km/s."
  },
  {
   "hip": 115590,
   "designation": "4 Cas",
   "proper": null,
-  "identity_check": "4 Cassiopeiae = HD 220652 = HIP 115590 = HR 8904 (Wikipedia/go-astronomy cross-ids; parallax matches HYG 785.9 ly)",
+  "identity_check": "4 Cassiopeiae = HD 220652 = HIP 115590 = HR 8904; SIMBAD * 4 Cas, Gaia DR3 2016497560778585600",
   "spectral_type": "M2− IIIab (catalogue M1III)",
   "v_mag": 4.96,
-  "parallax_mas": 4.15,
-  "parallax_err_mas": 0.21,
-  "parallax_source": "Hipparcos 2007 (van Leeuwen); Gaia DR3 value not obtained",
-  "distance_ly": 785.9,
-  "distance_ly_err": 39.8,
+  "parallax_mas": 3.8933,
+  "parallax_err_mas": 0.1326,
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.80)",
+  "distance_ly": 837.7,
+  "distance_ly_err": 28.5,
   "distance_method": "parallax",
   "teff_k": null,
   "radius_rsun": null,
@@ -1171,33 +1269,31 @@
   "multiplicity": null,
   "variability": "Suspected slow irregular variable, V ~4.95–5.00",
   "planets": null,
-  "fun_fact": "4 Cassiopeiae is a red giant on the asymptotic giant branch, a late stage of life for a star a few times the Sun's mass.",
-  "light_left_year": 1241,
+  "fun_fact": "4 Cassiopeiae is a red giant in a late stage of its life, on what astronomers call the asymptotic giant branch.",
+  "light_left_year": 1189,
   "earth_event": null,
   "earth_event_source": null,
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+115590",
     "https://en.wikipedia.org/wiki/4_Cassiopeiae"
-   ],
-   "dr3_distance": [
-    "https://go-astronomy.com/bright-star.php?Star=671"
    ]
   },
   "confirmed_by": {
    "distance": 1
   },
-  "caveats": "go-astronomy (AT-HYG v3.2) quotes a Gaia DR3 distance of ~838 ly (parallax ≈3.9 mas, parallax/error 30), ~1–2σ from Hipparcos; DR3 parallax value and error not obtained directly. Distance error ~40 ly, so earth event omitted. 'A few times the Sun's mass' is generic, not a sourced mass."
+  "caveats": "Distance basis changed from Hipparcos 2007 (4.15±0.21 mas, 786 ly) to Gaia DR3 (3.893±0.133 mas, 838 ly). Distance error ~29 ly, so earth event omitted. The asymptotic-giant-branch stage is from Eggen (1992), as cited by Wikipedia. No v sin i measurement found."
  },
  {
   "hip": 109492,
   "designation": "ζ Cep",
   "proper": null,
-  "identity_check": "Zeta Cephei = HD 210745 = HIP 109492 = HR 8465 (Wikipedia cross-ids)",
+  "identity_check": "Zeta Cephei = HD 210745 = HIP 109492 = HR 8465; SIMBAD * zet Cep, Gaia DR3 2199493438511811712",
   "spectral_type": "K1.5 Ib",
   "v_mag": 3.39,
   "parallax_mas": 3.2972,
   "parallax_err_mas": 0.1456,
-  "parallax_source": "Gaia DR3 (current Wikipedia infobox)",
+  "parallax_source": "Gaia DR3 (checked in the Gaia archive; RUWE 1.43)",
   "distance_ly": 989.2,
   "distance_ly_err": 43.7,
   "distance_method": "parallax",
@@ -1206,11 +1302,11 @@
   "radius_err": null,
   "mass_msun": null,
   "luminosity_lsun": null,
-  "vsini_kms": null,
+  "vsini_kms": 8.0,
   "rotation_period_days": null,
   "rotation_method": null,
   "age_myr": null,
-  "multiplicity": "Spectroscopic binary (per HYG 'SB' and Wikipedia)",
+  "multiplicity": "Suspected companion from a 533-day radial-velocity period (Hekker et al. 2008), not supported by radial velocities from 1993–2015 (Griffin 2015), per Wikipedia",
   "variability": null,
   "planets": null,
   "fun_fact": "Zeta Cephei is an orange supergiant about ten times the Sun's mass, heavy enough that it may one day explode as a supernova.",
@@ -1219,13 +1315,19 @@
   "earth_event_source": null,
   "sources": {
    "parallax": [
+    "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HIP+109492",
     "https://en.wikipedia.org/wiki/Zeta_Cephei"
+   ],
+   "vsini": [
+    "https://ui.adsabs.harvard.edu/abs/2002A%26A...395...97D/abstract",
+    "https://ui.adsabs.harvard.edu/abs/1987ApJ...322..360G/abstract"
    ]
   },
   "confirmed_by": {
-   "distance": 1
+   "distance": 1,
+   "vsini": 2
   },
-  "caveats": "Gaia DR3 (~990 ly) and Hipparcos 2007 (~3.90 mas, ~836 ly, the HYG value) disagree; Gaia is adopted per the brief (V>3, 4.4% error) but bright-star Gaia parallaxes can be biased. Distance error ~44 ly, so earth event omitted. Wikipedia lists radius ~172 Rsun, mass 10.1±0.1 Msun, luminosity ~10,000 Lsun, Teff ~4,390 K, but the primary source was not checked, so numeric fields left null; the 'ten times' in the fun fact relies on that."
+  "caveats": "Gaia DR3 (~990 ly) and Hipparcos 2007 (~3.90 mas, ~836 ly, the HYG value) disagree; Gaia is adopted per the brief (V>3, 4.4% error, RUWE 1.43) but bright-star Gaia parallaxes can be biased. Distance error ~44 ly, so earth event omitted. v sin i 8.0±1.0 km/s (De Medeiros et al. 2002), confirmed by Gray & Toner 1987 (7.8±1.2 km/s); Hekker & Meléndez 2007 give 10.6 km/s. The 17 km/s in the Yale catalogue is a 1970 upper limit. Wikipedia lists radius ~172 Rsun, mass 10.1±0.1 Msun (Machado et al. 2022, who also list it as a pre-supernova candidate), luminosity ~10,000 Lsun, Teff ~4,390 K; the primary sources were not checked, so numeric fields are left null; the 'ten times' in the fun fact relies on that."
  },
  {
   "hip": 110991,
@@ -1280,6 +1382,6 @@
    "distance": 2,
    "period": 2
   },
-  "caveats": "Distance 273±11 pc (HST) vs Majaess et al. 2012 cluster 277±15 pc agree; Hipparcos 2007 gives 3.77±0.16 mas (~865 ly, the HYG value) and van Leeuwen et al. 2007 Cepheid reanalysis 4.09±0.16 mas (~797 ly). Distance error ~37 ly, so earth event omitted. Mean limb-darkened angular diameter 1.520±0.014 mas (Armstrong et al. 2001, NPOI); no published radius was verified, so radius left null."
+  "caveats": "Distance 273±11 pc (HST) vs Majaess et al. 2012 cluster 277±15 pc agree; Hipparcos 2007 gives 3.77±0.16 mas (~865 ly, the HYG value) and van Leeuwen et al. 2007 Cepheid reanalysis 4.09±0.16 mas (~797 ly). Distance error ~37 ly, so earth event omitted. Mean limb-darkened angular diameter 1.520±0.014 mas (Armstrong et al. 2001, NPOI); no published radius was verified, so radius left null. Gaia DR3 gives 3.555±0.148 mas for δ Cep (RUWE 2.71) and 3.454±0.051 mas for its wide companion HD 213307; both agree with the HST value within 1.3σ. No modern v sin i is used: the only values are a 1970 one and an APOGEE pipeline value, which for a pulsating Cepheid does not measure rotation."
  }
 ]

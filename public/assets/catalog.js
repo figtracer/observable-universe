@@ -9,24 +9,24 @@ import { toPicture } from './wcs.js';
 const O = {
   milkyway: { name: 'Milky Way', kind: 'Our own galaxy', dist: null, distLabel: 'We are inside it',
         fact: 'This glow is the combined light of billions of stars too faint to see one by one, from a few hundred to many thousands of light-years away. Here we are looking outward, away from the centre of the galaxy, through the Perseus Arm. The dark lanes are clouds of dust hiding the stars behind them.' },
-  achird: { name: 'Achird', kind: 'η Cassiopeiae · Sun-like star', dist: 19.4, distLabel: '19 light-years',
-    fact: 'The nearest star labelled here. A yellow star a little larger than the Sun, with a small orange companion that circles it about every 480 years.', ra: 12.2914, dec: 57.8111, star: true },
+  achird: { name: 'Achird', kind: 'η Cassiopeiae · Sun-like star', dist: 19.3, distLabel: '19 light-years',
+    fact: 'The nearest star labelled here. A yellow star a little larger than the Sun, with a small orange companion that circles it about every 470 years.', ra: 12.2914, dec: 57.8111, star: true },
   muCas: { name: 'μ Cassiopeiae', kind: 'Yellow dwarf', dist: 25, distLabel: '25 light-years',
     fact: 'One of the first stars found to be moving unusually fast: about 167 km/s against its neighbours. It is poor in heavy elements and is thought to be older than the disc of the Milky Way.', ra: 17.1131, dec: 54.9084, star: true },
   titawin: { name: 'Titawin', kind: 'υ Andromedae · Yellow-white star', dist: 44, distLabel: '44 light-years',
     fact: 'Three giant planets circle it. In 1999 it became the first star like the Sun known to have more than one. The name is Amazigh, after the old towns of Tétouan in Morocco and Tataouine in Tunisia.', ra: 24.1976, dec: 41.4026, star: true },
   errai: { name: 'Errai', kind: 'γ Cephei · Orange giant', dist: 45, distLabel: '45 light-years',
     fact: 'The name is Arabic for “the shepherd”. The Earth’s axis is slowly swinging towards it: from about the year 3150 it will be nearer the pole than Polaris.', ra: 354.8349, dec: 77.6336, star: true },
-  caph: { name: 'Caph', kind: 'β Cassiopeiae · White subgiant', dist: 54.7, distLabel: '55 light-years',
-    fact: 'The western tip of the W. It spins so fast that one turn takes about 27 hours. The Sun takes about 25 days.', ra: 2.3022, dec: 59.1484, star: true },
-  kurhah: { name: 'Kurhah', kind: 'ξ Cephei · Multiple star', dist: 96.5, distLabel: '~97 light-years',
+  caph: { name: 'Caph', kind: 'β Cassiopeiae · Yellow-white giant', dist: 54.7, distLabel: '55 light-years',
+    fact: 'The western tip of the W. It spins so fast that one turn takes about 21 hours. The Sun takes about 25 days.', ra: 2.3022, dec: 59.1484, star: true },
+  kurhah: { name: 'Kurhah', kind: 'ξ Cephei · Multiple star', dist: 101, distLabel: '101 light-years',
     fact: 'At least three stars: a close pair that circle each other every 820 days, and a third a little way off. The name is from the Arabic for a white blaze on a horse’s face.', ra: 330.9515, dec: 64.6287, star: true },
-  ruchbah: { name: 'Ruchbah', kind: 'δ Cassiopeiae · White star', dist: 99, distLabel: '99 light-years',
-    fact: 'The name comes from the Arabic for “knee”. It is thought to be an eclipsing binary, dimming slightly when a companion passes in front of it.', ra: 21.4584, dec: 60.2349, star: true },
-  alaybasan: { name: 'Alaybasan', kind: 'β Trianguli · Double star', dist: 127, distLabel: '127 light-years',
+  ruchbah: { name: 'Ruchbah', kind: 'δ Cassiopeiae · White subgiant', dist: 99, distLabel: '99 light-years',
+    fact: 'The name comes from the Arabic for “knee”. It is often listed as an eclipsing binary, but modern measurements find no dimming larger than a hundredth of a magnitude.', ra: 21.4584, dec: 60.2349, star: true },
+  alaybasan: { name: 'Alaybasan', kind: 'β Trianguli · Double star', dist: 141, distLabel: '141 light-years',
     fact: 'The brightest star in Triangulum: two white giants that circle each other every 31 days. The name, from an old Arabian star group called the Two Joints, was approved in November 2025.', ra: 32.3873, dec: 34.9870, star: true },
   thetaCas: { name: 'θ Cassiopeiae', kind: 'White star', dist: 137, distLabel: '137 light-years',
-    fact: 'It shares the old name Marfak, from the Arabic for “the elbow”, with μ Cassiopeiae beside it. It is about 2.6 times as wide as the Sun and some 650 million years old.', ra: 17.7786, dec: 55.1498, star: true },
+    fact: 'It shares the old name Marfak, from the Arabic for “the elbow”, with μ Cassiopeiae beside it. It is about 2.5 times as wide as the Sun and some 650 million years old.', ra: 17.7786, dec: 55.1498, star: true },
   nembus: { name: 'Nembus', kind: '51 Andromedae · Orange giant', dist: 176, distLabel: '176 light-years',
     fact: 'Ptolemy placed it in Andromeda, Johann Bayer’s atlas of 1603 moved it to Perseus, and it was later moved back. Nobody knows where the name Nembus comes from.', ra: 24.4989, dec: 48.6274, star: true },
   yildun: { name: 'Yildun', kind: 'δ Ursae Minoris · White star', dist: 182, distLabel: '182 light-years',
@@ -49,12 +49,12 @@ const O = {
     fact: 'Two stars bound together: a blue-white giant and a much fainter white star 7 arcseconds from it.', ra: 302.2227, dec: 77.7116, star: true },
   and49: { name: '49 Andromedae', kind: 'Orange giant', dist: 333, distLabel: '333 light-years',
     fact: 'An ageing giant about eleven times as wide as the Sun. It was once one of the stars called Adhil, a name that now belongs to ξ Andromedae.', ra: 22.5254, dec: 47.0070, star: true },
-  almach: { name: 'Almach', kind: 'γ Andromedae · Double star', dist: 350, distLabel: '350 light-years',
+  almach: { name: 'Almach', kind: 'γ Andromedae · Double star', dist: 393, distLabel: '~390 light-years',
     fact: 'Through a small telescope it splits into a golden star and a blue one, one of the prettiest pairs in the sky.', ra: 30.9752, dec: 42.3294, star: true },
   polaris: { name: 'Polaris', kind: 'α Ursae Minoris · The North Star', dist: 433, distLabel: '433 light-years',
     fact: 'The whole sky turns around a point less than a degree from it. During each sequence the sky rotated about a degree around here, which is why the frames had to be rotated to line up.', ra: 37.9805, dec: 89.2640, star: true },
-  segin: { name: 'Segin', kind: 'ε Cassiopeiae · Blue-white giant', dist: 440, distLabel: '~440 light-years',
-    fact: 'The eastern tip of the W. A hot giant star, thousands of times more luminous than the Sun.', ra: 28.5994, dec: 63.6700, star: true },
+  segin: { name: 'Segin', kind: 'ε Cassiopeiae · Blue-white main-sequence star', dist: 466, distLabel: '466 light-years',
+    fact: 'The eastern tip of the W. A hot star, thousands of times more luminous than the Sun.', ra: 28.5994, dec: 63.6700, star: true },
   tiansi: { name: 'Tiansi', kind: 'γ Cassiopeiae · Shell star', dist: 550, distLabel: '~550 light-years',
     fact: 'The name is Chinese: 天駟, the Heavenly Quadriga, the team of four horses that drew the chariot of the charioteer Wangliang. Apollo crews knew it as Navi, a navigation star named for Gus Grissom: his middle name, Ivan, spelled backwards. It spins so fast it throws off a disc of gas, and its brightness changes without warning.', ra: 14.1776, dec: 60.7167, star: true },
   fulu: { name: 'Fulu', kind: 'ζ Cassiopeiae · Blue-white subgiant', dist: 590, distLabel: '~590 light-years', // by Hipparcos. Gaia's parallax in SIMBAD gives about 490
@@ -73,7 +73,7 @@ const O = {
     fact: 'Two young clusters, each about 13 million years old, sitting side by side. The Greek astronomer Hipparchus noted them around 130 BC.', ra: 35.1625, dec: 57.1414 },
   ngc7789: { name: 'Caroline’s Rose', kind: 'NGC 7789 · Open star cluster', dist: 7600, distLabel: '~7,600 light-years',
     fact: 'Discovered by Caroline Herschel in 1783. Through a telescope its star chains swirl like petals. Here it is a soft knot of light.', ra: 359.3342, dec: 56.7261 },
-  ngc457: { name: 'Owl Cluster', kind: 'NGC 457 · Open star cluster', dist: 7900, distLabel: '~7,900 light-years',
+  ngc457: { name: 'Owl Cluster', kind: 'NGC 457 · Open star cluster', dist: 9100, distLabel: '~9,100 light-years',
     fact: 'Two bright stars make the eyes and the cluster makes the body. Some see an owl, others see E.T.', ra: 19.8871, dec: 58.2781 },
   ngc281: { name: 'Pacman Nebula', kind: 'NGC 281 · Emission nebula', dist: 9500, distLabel: '~9,500 light-years',
     fact: 'A cloud of hydrogen lit up by young stars forming inside it. The pink is light from hydrogen atoms, and it is real. Through a telescope a dark wedge gives it a Pac-Man mouth.', ra: 13.1046, dec: 56.5650 },
@@ -104,13 +104,9 @@ const LINES = [['caph', 'schedar'], ['schedar', 'tiansi'], ['tiansi', 'ruchbah']
 // where gives the sky position a label points at, for an object too large to have one position of its own.
 // sides puts a label somewhere other than to the right of its marker: 'left', 'upper-left', 'above' or 'below'.
 // minz hides a label until the view is zoomed in that far.
-// distortion is the order of the polynomial `npm run solve` fits to the lens's distortion, 3 unless given.
 const IMAGES = {
   wide: {
     src: '/img/wide.jpg?v=3', sm: '/img/wide-sm.jpg?v=3',
-    // The 17 mm lens bends the corners more than a third-order polynomial follows. At 5, the solution puts the 6,091 stars
-    // analysis/ checked a median 0.8 pixels from their light, against 1.7 at 3, and none more than 6.
-    distortion: 5,
     spots: {
       milkyway: 2, caph: 4, schedar: 4, achird: 5, tiansi: 4, ruchbah: 4, segin: 4, polaris: 4, double: 6,
       m31: 6, m33: 6, almach: 5, mirach: 5, ngc7789: 6, m52: 6, ngc281: 6, m103: 6, ngc457: 6, ngc663: 6, ngc752: 6,

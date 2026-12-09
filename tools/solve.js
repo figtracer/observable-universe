@@ -57,7 +57,7 @@ function solve(slug) {
       '--index-dir', indexDir, '--dir', tmp, '--out', 'field', '--overwrite', '--no-plots',
       '--scale-units', 'degwidth', '--scale-low', '5', '--scale-high', '100',
       '--downsample', '4',    // star detection works on a quarter-size copy; positions stay in full-size pixels
-      '--tweak-order', String(photos[slug].distortion ?? 3),   // lens distortion as a polynomial of this order (catalog.js)
+      '--tweak-order', '3',   // lens distortion as a third-order polynomial
       '--crpix-center', '--cpulimit', '120', picture,
     ], { encoding: 'utf8' });
     const wcs = path.join(tmp, 'field.wcs');
