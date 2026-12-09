@@ -1,0 +1,13 @@
+{
+  "name": "observable-universe",
+  "private": true,
+  "description": "Nuno Gonçalves's astrophotography log: a static site with a zoomable page per photograph.",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --directory public",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
